@@ -1,3 +1,4 @@
+import type {FileValue, ImageValue} from 'sanity'
 import {defineField, defineType} from 'sanity'
 
 export default defineType({
@@ -82,7 +83,7 @@ export default defineType({
       ],
       hidden: ({document}) => document?.heroMediaType === 'video',
       validation: (r) =>
-        r.custom<{asset?: unknown}>((value, context) => {
+        r.custom<ImageValue>((value, context) => {
           const type = (context.document as {heroMediaType?: string} | undefined)?.heroMediaType
           if (type === 'video') return true
           return value?.asset ? true : 'Add a background image (or switch the type to Video).'
@@ -98,7 +99,7 @@ export default defineType({
       options: {accept: 'video/mp4,video/webm'},
       hidden: ({document}) => document?.heroMediaType !== 'video',
       validation: (r) =>
-        r.custom<{asset?: unknown}>((value, context) => {
+        r.custom<FileValue>((value, context) => {
           const type = (context.document as {heroMediaType?: string} | undefined)?.heroMediaType
           if (type !== 'video') return true
           return value?.asset ? true : 'Upload a video (or switch the type to Image).'
@@ -276,7 +277,7 @@ export default defineType({
               options: {accept: 'video/mp4,video/webm'},
               hidden: ({parent}) => (parent as {mediaType?: string} | undefined)?.mediaType !== 'video',
               validation: (r) =>
-                r.custom<{asset?: unknown}>((value, context) => {
+                r.custom<FileValue>((value, context) => {
                   const type = (context.parent as {mediaType?: string} | undefined)?.mediaType
                   if (type !== 'video') return true
                   return value?.asset ? true : 'Upload a video (or switch the card media to Image).'

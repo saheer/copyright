@@ -1,3 +1,4 @@
+import type {FileValue} from 'sanity'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {createElement} from 'react'
 import {InlineSvgPreviewItem} from '@focus-reactive/sanity-plugin-inline-svg-input'
@@ -52,7 +53,7 @@ const videoFileField = (
     options: {accept: 'video/mp4,video/webm'},
     hidden: ({document}) => document?.[typeField] !== 'video',
     validation: (r) =>
-      r.custom<{asset?: unknown}>((value, context) => {
+      r.custom<FileValue>((value, context) => {
         const type = (context.document as Record<string, unknown> | undefined)?.[typeField]
         if (type !== 'video') return true
         return value?.asset ? true : 'Upload a video (or switch the media type back to Image).'
