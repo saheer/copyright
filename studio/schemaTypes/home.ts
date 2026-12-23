@@ -1,3 +1,4 @@
+import type {FileValue, ImageValue} from 'sanity'
 import {defineField, defineType} from 'sanity'
 
 export default defineType({
@@ -11,7 +12,7 @@ export default defineType({
     {name: 'landscape', title: 'Digital IP Landscape'},
     {name: 'approach', title: 'Vigilance · Evidence · Action'},
     {name: 'services', title: 'Our Services'},
-    {name: 'why', title: 'Why CII (media + features)'},
+    {name: 'events', title: 'Recent Events'},
     {name: 'testimonials', title: 'Client Speak (Testimonials)'},
     {name: 'newsletter', title: 'Newsletter Section'},
     {name: 'seo', title: 'SEO'},
@@ -53,15 +54,66 @@ export default defineType({
       validation: (r) => r.min(1).max(3),
     }),
     defineField({
+      name: 'heroMediaType',
+      title: 'Background type',
+      type: 'string',
+      group: 'hero',
+      description:
+        'Choose Image or Video. You can switch at any time; the other upload is kept, just not shown.',
+      options: {
+        list: [
+          {title: 'Image', value: 'image'},
+          {title: 'Video', value: 'video'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'image',
+    }),
+    defineField({
       name: 'heroBackground',
       title: 'Background image',
       type: 'image',
       group: 'hero',
+      description:
+        'Shown when Background type is Image. Also used as the fallback while a video loads.',
       options: {hotspot: true},
       fields: [
         defineField({name: 'alt', title: 'Alt text', type: 'string'}),
       ],
-      validation: (r) => r.required(),
+      hidden: ({document}) => document?.heroMediaType === 'video',
+      validation: (r) =>
+        r.custom<ImageValue>((value, context) => {
+          const type = (context.document as {heroMediaType?: string} | undefined)?.heroMediaType
+          if (type === 'video') return true
+          return value?.asset ? true : 'Add a background image (or switch the type to Video).'
+        }),
+    }),
+    defineField({
+      name: 'heroBackgroundVideo',
+      title: 'Background video',
+      type: 'file',
+      group: 'hero',
+      description:
+        'MP4 (H.264) or WebM. Plays muted and looped behind the heading, so no sound is needed. Keep it short (10-20 s), 1080p or lower and under about 10 MB.',
+      options: {accept: 'video/mp4,video/webm'},
+      hidden: ({document}) => document?.heroMediaType !== 'video',
+      validation: (r) =>
+        r.custom<FileValue>((value, context) => {
+          const type = (context.document as {heroMediaType?: string} | undefined)?.heroMediaType
+          if (type !== 'video') return true
+          return value?.asset ? true : 'Upload a video (or switch the type to Image).'
+        }),
+    }),
+    defineField({
+      name: 'heroVideoPoster',
+      title: 'Video poster image (optional)',
+      type: 'image',
+      group: 'hero',
+      description:
+        'Shown while the video loads, and for visitors who prefer reduced motion. If empty, the Background image is used.',
+      options: {hotspot: true},
+      hidden: ({document}) => document?.heroMediaType !== 'video',
     }),
     defineField({
       name: 'heroButtonText',
@@ -111,6 +163,12 @@ export default defineType({
           title: 'Statistic',
           fields: [
             defineField({
+              name: 'eyebrow',
+              title: 'Small label above the number (optional)',
+              type: 'string',
+              description: 'Shown in capitals with a dot, e.g. Content Protection',
+            }),
+            defineField({
               name: 'value',
               title: 'Number',
               type: 'string',
@@ -125,17 +183,23 @@ export default defineType({
               validation: (r) => r.required(),
             }),
           ],
-          preview: {select: {title: 'value', subtitle: 'label'}},
+          preview: {
+            select: {title: 'value', label: 'label', eyebrow: 'eyebrow'},
+            prepare: ({title, label, eyebrow}) => ({
+              title,
+              subtitle: [eyebrow, label].filter(Boolean).join(' · '),
+            }),
+          },
         },
       ],
       validation: (r) => r.min(1).max(4),
     }),
     defineField({
       name: 'statsNote',
-      title: 'Note under the statistics',
+      title: 'Footnote / disclaimer',
       type: 'string',
       group: 'stats',
-      description: 'Small grey text in the bottom bar. Leave empty to hide the bar.',
+      description: 'Small text under a thin divider at the bottom of the card. Leave empty to hide it.',
     }),
     defineField({
       name: 'landscapeHeading',
@@ -159,7 +223,7 @@ export default defineType({
       title: 'Cards',
       type: 'array',
       group: 'landscape',
-      description: 'Image cards shown in a 3-column grid. Drag to reorder.',
+      description: 'Image or video cards shown in a 3-column grid. Drag to reorder.',
       of: [
         {
           type: 'object',
@@ -180,12 +244,53 @@ export default defineType({
               validation: (r) => r.required(),
             }),
             defineField({
+              name: 'mediaType',
+              title: 'Card media',
+              type: 'string',
+              description:
+                'Image shows a still picture. Video shows the picture first and plays the video while a visitor hovers over the card (or taps it on a phone). You can switch at any time; the other upload is kept, just not shown.',
+              options: {
+                list: [
+                  {title: 'Image', value: 'image'},
+                  {title: 'Video (plays on hover)', value: 'video'},
+                ],
+                layout: 'radio',
+                direction: 'horizontal',
+              },
+              initialValue: 'image',
+            }),
+            defineField({
               name: 'image',
               title: 'Background image',
               type: 'image',
               options: {hotspot: true},
-              description: 'Portrait image works best (3:4). Use the hotspot to choose the focus area.',
+              description:
+                'Portrait image works best (3:4). Use the hotspot to choose the focus area. With a video, this is the picture shown before it plays (unless you add a separate poster below).',
               validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'cardVideo',
+              title: 'Card video',
+              type: 'file',
+              description:
+                'MP4 (H.264) or WebM. Plays muted and looped, so no sound is needed. Keep it short (5-15 s), portrait or square, 1080p or lower and under about 5 MB.',
+              options: {accept: 'video/mp4,video/webm'},
+              hidden: ({parent}) => (parent as {mediaType?: string} | undefined)?.mediaType !== 'video',
+              validation: (r) =>
+                r.custom<FileValue>((value, context) => {
+                  const type = (context.parent as {mediaType?: string} | undefined)?.mediaType
+                  if (type !== 'video') return true
+                  return value?.asset ? true : 'Upload a video (or switch the card media to Image).'
+                }),
+            }),
+            defineField({
+              name: 'posterImage',
+              title: 'Video poster image (optional)',
+              type: 'image',
+              options: {hotspot: true},
+              description:
+                'Shown before the video plays and for visitors who prefer reduced motion. If empty, the Background image above is used.',
+              hidden: ({parent}) => (parent as {mediaType?: string} | undefined)?.mediaType !== 'video',
             }),
           ],
           preview: {select: {title: 'title', subtitle: 'description', media: 'image'}},
@@ -363,94 +468,134 @@ export default defineType({
       group: 'services',
       initialValue: '/service',
     }),
-    // ---------- Why CII: full-width media + feature rows ----------
+    // ---------- Recent events (Home Page listing; display cards, no detail pages yet) ----------
     defineField({
-      name: 'whyMediaType',
-      title: 'Left side shows',
+      name: 'eventsEyebrow',
+      title: 'Small label above the heading',
       type: 'string',
-      group: 'why',
-      options: {
-        list: [
-          {title: 'Image', value: 'image'},
-          {title: 'Video (auto-plays, loops, muted)', value: 'video'},
-        ],
-        layout: 'radio',
-        direction: 'horizontal',
-      },
-      initialValue: 'image',
+      group: 'events',
+      initialValue: 'In the field. On the pulse.',
     }),
     defineField({
-      name: 'whyVideoFile',
-      title: 'Video file (MP4 or WebM)',
-      type: 'file',
-      group: 'why',
-      options: {accept: 'video/mp4,video/webm'},
-      description: 'Keep it short and light (ideally under 10 MB, no audio needed).',
-      hidden: ({document}) => document?.whyMediaType !== 'video',
+      name: 'eventsHeadingWhite',
+      title: 'Heading (white part)',
+      type: 'string',
+      group: 'events',
+      initialValue: 'Most recent',
     }),
     defineField({
-      name: 'whyVideoUrl',
-      title: 'Or video URL',
-      type: 'url',
-      group: 'why',
-      description: 'Direct link to an .mp4 / .webm file. Only used when no video file is uploaded.',
-      validation: (r) => r.uri({scheme: ['https']}),
-      hidden: ({document}) => document?.whyMediaType !== 'video',
+      name: 'eventsHeadingBlue',
+      title: 'Heading (blue part)',
+      type: 'string',
+      group: 'events',
+      initialValue: 'events covered.',
     }),
     defineField({
-      name: 'whyImage',
-      title: 'Image',
-      type: 'image',
-      group: 'why',
-      options: {hotspot: true},
-      description:
-        'Shown when "Image" is selected. With a video it is also the poster and the fallback if the video fails.',
-      fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
+      name: 'eventsDescription',
+      title: 'Short text beside the heading',
+      type: 'text',
+      rows: 2,
+      group: 'events',
+      initialValue: 'A look at the latest events we’ve helped protect — and what’s coming next.',
     }),
     defineField({
-      name: 'whyFeatures',
-      title: 'Feature rows (right side)',
+      name: 'events',
+      title: 'Events',
       type: 'array',
-      group: 'why',
-      description: 'Shown one under another on the dark panel. Drag to reorder.',
+      group: 'events',
+      description:
+        'Cards are shown in this order (drag to reorder). Untick “Show on Home Page” to hide a card without deleting it. Up to 6 cards.',
       of: [
         {
           type: 'object',
-          name: 'whyFeature',
-          title: 'Feature',
+          name: 'eventCard',
+          title: 'Event',
           fields: [
             defineField({
-              name: 'iconFile',
-              title: 'Icon (SVG or PNG)',
-              type: 'file',
-              options: {accept: 'image/svg+xml,image/png,image/jpeg,image/webp'},
-              description: 'If left empty, the default icon for this position is used.',
+              name: 'show',
+              title: 'Show on Home Page',
+              type: 'boolean',
+              initialValue: true,
+            }),
+            defineField({
+              name: 'status',
+              title: 'Status',
+              type: 'string',
+              description: 'Controls the pill on the image and the card colour.',
+              options: {
+                list: [
+                  {title: 'Recently covered', value: 'recent'},
+                  {title: 'Up next', value: 'upnext'},
+                ],
+                layout: 'radio',
+                direction: 'horizontal',
+              },
+              initialValue: 'recent',
+            }),
+            defineField({
+              name: 'statusLabel',
+              title: 'Custom status text (optional)',
+              type: 'string',
+              description: 'Replaces the pill text, e.g. “This weekend”. Leave empty to use the status name.',
+            }),
+            defineField({
+              name: 'category',
+              title: 'Category label',
+              type: 'string',
+              description: 'Shown over the bottom of the image, e.g. Cricket, Live Sport, Live Event.',
+            }),
+            defineField({
+              name: 'date',
+              title: 'Date',
+              type: 'date',
+              options: {dateFormat: 'D MMMM YYYY'},
             }),
             defineField({
               name: 'title',
-              title: 'Title (white line)',
+              title: 'Title',
               type: 'string',
-              description: 'e.g. Continuous',
               validation: (r) => r.required(),
             }),
             defineField({
-              name: 'highlight',
-              title: 'Title (blue line)',
-              type: 'string',
-              description: 'e.g. Intelligence',
-            }),
-            defineField({
               name: 'description',
-              title: 'Description (optional)',
+              title: 'Short description',
               type: 'text',
               rows: 3,
             }),
+            defineField({
+              name: 'image',
+              title: 'Image',
+              type: 'image',
+              options: {hotspot: true},
+              fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
+            }),
+            defineField({
+              name: 'coverageLabel',
+              title: 'Bottom label (optional)',
+              type: 'string',
+              description:
+                'Leave empty for the default: “Event Coverage” (recently covered) or “Upcoming Coverage” (up next).',
+            }),
           ],
-          preview: {select: {title: 'title', subtitle: 'highlight'}},
+          preview: {
+            select: {title: 'title', date: 'date', status: 'status', media: 'image', show: 'show'},
+            prepare: ({title, date, status, media, show}) => ({
+              title,
+              subtitle: [
+                show === false ? 'Hidden' : null,
+                status === 'upnext' ? 'Up next' : 'Recently covered',
+                date,
+              ]
+                .filter(Boolean)
+                .join(' · '),
+              media,
+            }),
+          },
         },
       ],
-      validation: (r) => r.min(1).max(5),
+      validation: (r) => r.max(6),
     }),
+
     // ---------- Client Speak: testimonials slider ----------
     defineField({
       name: 'testimonialsHeading',
