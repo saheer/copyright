@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { manrope } from "@/app/fonts";
+import ServiceCardMedia from "@/components/ServiceCardMedia";
 import { hotspotStyle, type ServiceCardData } from "@/lib/services";
 
 type Props = {
@@ -17,6 +18,8 @@ export default function ServiceListItem({
   priority = false,
 }: Props) {
   const features = (service.features ?? []).filter((f) => f?.trim());
+  // Video only when it is selected AND a file exists; otherwise the image card renders as before.
+  const videoSrc = service.cardMediaType === "video" ? service.cardVideo : null;
 
   return (
     <article
@@ -31,17 +34,28 @@ export default function ServiceListItem({
           reversed ? "lg:order-2" : ""
         }`}
       >
-        {service.image && (
-          <Image
-            src={service.image}
-            alt={service.imageAlt || ""}
-            fill
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            style={hotspotStyle(service.hotspot)}
-            className="object-cover transition-transform duration-700 group-hover/card:scale-105 motion-reduce:transition-none"
+        {videoSrc ? (
+          <ServiceCardMedia
+            title={service.title}
+            still={service.cardPoster || service.image}
+            hotspot={service.cardPoster ? service.cardPosterHotspot : service.hotspot}
+            video={videoSrc}
+            videoMime={service.cardVideoMime}
+            priority={priority}
           />
+        ) : (
+          service.image && (
+            <Image
+              src={service.image}
+              alt={service.imageAlt || ""}
+              fill
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              style={hotspotStyle(service.hotspot)}
+              className="object-cover transition-transform duration-700 group-hover/card:scale-105 motion-reduce:transition-none"
+            />
+          )
         )}
       </div>
 

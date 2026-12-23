@@ -111,7 +111,7 @@ export default async function ServicesSection({
               )}
             </div>
             {description && (
-              <p className="max-w-sm text-sm leading-relaxed text-[#818896] lg:pb-2 lg:text-base">
+              <p className="max-w-sm text-base leading-relaxed text-[#9CA4B1] lg:pb-2 lg:text-base">
                 {description}
               </p>
             )}

@@ -132,7 +132,17 @@ export default defineType({
       {label: 'Digital Digest', url: '/digital-digest'},
       {label: 'Digital Footprint', url: '/digital-footprint'},
       {label: 'Contact Us', url: '/contact-us'},
+      {label: 'Careers', url: '/careers'},
     ]),
+    defineField({
+      name: 'hideCareersLink',
+      title: 'Hide the Careers link',
+      type: 'boolean',
+      group: 'links',
+      description:
+        'Footers saved before the Careers page existed get a “Careers” link right after “Contact Us” automatically. Turn this on to remove it. (Editing the Index links list above is not enough: the link is only added when it is missing from the list.)',
+      initialValue: false,
+    }),
     defineField({
       name: 'servicesTitle',
       title: 'Services column title',

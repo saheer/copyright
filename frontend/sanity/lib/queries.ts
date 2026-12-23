@@ -32,6 +32,10 @@ export const homeQuery = groq`
     heroButtonLink,
     "heroBackground": heroBackground.asset->url,
     "heroBackgroundAlt": heroBackground.alt,
+    heroMediaType,
+    "heroVideo": heroBackgroundVideo.asset->url,
+    "heroVideoMime": heroBackgroundVideo.asset->mimeType,
+    "heroVideoPoster": heroVideoPoster.asset->url,
     "logos": logos[defined(asset)]{
       _key,
       "name": coalesce(name, asset->originalFilename),
@@ -49,7 +53,12 @@ export const homeQuery = groq`
         title,
         description,
         "image": image.asset->url,
-        "hotspot": image.hotspot{x, y}
+        "hotspot": image.hotspot{x, y},
+        mediaType,
+        "video": cardVideo.asset->url,
+        "videoMime": cardVideo.asset->mimeType,
+        "poster": posterImage.asset->url,
+        "posterHotspot": posterImage.hotspot{x, y}
       }
     },
     "approach": {
@@ -257,6 +266,7 @@ export const footerQuery = groq`
     socialLinks[]{platform, label, url},
     indexTitle,
     indexLinks[]{label, url},
+    hideCareersLink,
     servicesTitle,
     serviceLinks[]{label, url},
     copyright,
@@ -351,7 +361,12 @@ const SERVICE_CARD = `
   features,
   "image": image.asset->url,
   "imageAlt": image.alt,
-  "hotspot": image.hotspot{x, y}
+  "hotspot": image.hotspot{x, y},
+  cardMediaType,
+  "cardVideo": cardVideo.asset->url,
+  "cardVideoMime": cardVideo.asset->mimeType,
+  "cardPoster": cardPosterImage.asset->url,
+  "cardPosterHotspot": cardPosterImage.hotspot{x, y}
 `
 
 const SERVICE_ORDER = `order(coalesce(order, 999) asc, title asc)`
@@ -368,7 +383,28 @@ export const servicesMenuQuery = groq`
     title,
     "slug": slug.current,
     "image": image.asset->url,
-    "imageAlt": image.alt
+    "imageAlt": image.alt,
+    menuLabel,
+    // Dropdown picture: menu image, else the card video's poster (video cards only),
+    // else the featured image, else the hero image (never blank)
+    "menuImage": coalesce(
+      menuImage.asset->url,
+      select(cardMediaType == "video" => cardPosterImage.asset->url),
+      image.asset->url,
+      heroImage.asset->url
+    ),
+    "menuImageAlt": coalesce(
+      menuImage.alt,
+      select(cardMediaType == "video" => cardPosterImage.alt),
+      image.alt,
+      heroImage.alt
+    ),
+    "menuImageHotspot": select(
+      defined(menuImage.asset) => menuImage.hotspot{x, y},
+      cardMediaType == "video" && defined(cardPosterImage.asset) => cardPosterImage.hotspot{x, y},
+      defined(image.asset) => image.hotspot{x, y},
+      heroImage.hotspot{x, y}
+    )
   }
 `
 
@@ -381,9 +417,17 @@ export const serviceBySlugQuery = groq`
     heroTitleWhite,
     heroTitleBlue,
     heroSubtitle,
+    heroShortTitle,
+    heroCaption,
+    menuLabel,
     "heroImage": heroImage.asset->url,
     "heroImageAlt": heroImage.alt,
     "heroHotspot": heroImage.hotspot{x, y},
+    heroMediaType,
+    "heroVideo": heroVideo.asset->url,
+    "heroVideoMime": heroVideo.asset->mimeType,
+    "heroPoster": heroPosterImage.asset->url,
+    "heroPosterHotspot": heroPosterImage.hotspot{x, y},
 
     keyFeaturesHeading,
     keyFeaturesIntro,
@@ -424,4 +468,63 @@ export const serviceSlugsQuery = groq`
 // Slugs for generateStaticParams on /digital-digest/[slug]
 export const digestSlugsQuery = groq`
   *[${POST_FILTER}] | ${POST_NEWEST_FIRST}{"slug": slug.current}
+`
+
+// ---------------------------------------------------------------------------
+// Careers: "Careers Page" singleton + one "jobOpening" document per role
+export const careersPageQuery = groq`
+  *[_type == "careersPage"][0]{
+    heroEyebrow,
+    heroHeadingWhite,
+    heroHeadingBlue,
+    heroDescription,
+    "heroBackground": heroBackground.asset->url,
+    "heroBackgroundAlt": heroBackground.alt,
+    "heroHotspot": heroBackground.hotspot{x, y},
+
+    positionsEyebrow,
+    positionsHeading,
+    positionsIntro,
+    cardButtonLabel,
+    noPositionsMessage,
+
+    applyEyebrow,
+    applyHeading,
+    applyDescription,
+    noteTitle,
+    noteText
+  }
+`
+
+// Only active roles; `order` sorts them (the 01 / 02 / 03 badge is the list position)
+export const jobOpeningsQuery = groq`
+  *[_type == "jobOpening" && coalesce(isActive, true)]
+    | order(coalesce(order, 999) asc, title asc){
+    _id,
+    title,
+    "employmentType": select(length(employmentTypeCustom) > 0 => employmentTypeCustom, employmentType),
+    "locationMode": select(length(locationModeCustom) > 0 => locationModeCustom, locationMode),
+    "location": location->title,
+    summary,
+    tags
+  }
+`
+
+// Used by /api/careers/apply to check that the chosen role is a real, active opening
+export const activeJobRolesQuery = groq`
+  *[_type == "jobOpening" && coalesce(isActive, true)]{_id, title}
+`
+
+// ---------------------------------------------------------------------------
+// FAQ page (singleton "faqPage" document), used by getFaqPage.ts.
+// SEO is fetched separately with getPageSeo("faqPage").
+export const faqPageQuery = groq`
+  *[_type == "faqPage"][0]{
+    heroTitle,
+    heroSubtitle,
+    "heroImage": heroImage.asset->url,
+    "heroImageAlt": heroImage.alt,
+    "heroHotspot": heroImage.hotspot{x, y},
+    faqs[]{_key, question, answer, defaultOpen}
+  }
 `

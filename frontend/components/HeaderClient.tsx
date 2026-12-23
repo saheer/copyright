@@ -10,7 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { manrope } from "@/app/fonts";
-import type { ServiceMenuItem } from "@/lib/services";
+import { hotspotStyle, type ServiceMenuItem } from "@/lib/services";
 
 const NAV = [
   { label: "About Us", href: "/about-us" },
@@ -67,6 +67,12 @@ function HeaderBar({
   const sticky = variant === "sticky";
   const menuId = `mobile-menu-${variant}`;
   const panelId = `services-menu-${variant}`;
+
+  // Dropdown shows up to 5 services. A service with no picture of its own borrows the first
+  // available one, so the panel never shows a blank navy box.
+  const menuServices = services.slice(0, 5);
+  const borrowed = menuServices.find((s) => s.menuImage || s.image);
+  const borrowedSrc = borrowed ? borrowed.menuImage || borrowed.image : null;
 
   // The dropdown thumbnails sit in a hidden panel at the top of the page, so lazy
   // loading would still fetch them at page load and compete with the hero image.
@@ -191,34 +197,61 @@ function HeaderBar({
         }`}
       >
         <div className="border-t border-slate-200/70 bg-[#FAFBFD] text-[#0a1a3a] shadow-[0_24px_40px_-24px_rgba(10,26,58,0.35)]">
-          <div className="mx-auto grid max-w-[1280px] grid-cols-4 px-12 py-8">
-            {services.slice(0, 4).map((s, i) => (
-              <Link
-                key={s._id}
-                href={`/services/${s.slug}`}
-                onClick={onMenuLinkClick}
-                className={`group/svc block px-4 first:pl-0 last:pr-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue ${
-                  i > 0 ? "border-l border-slate-200" : ""
-                }`}
-              >
-                <span
-                  className={`${manrope.className} block text-[15px] font-bold leading-snug text-[#0C2268] transition-colors group-hover/svc:text-brand-blue`}
-                >
-                  {s.title}
-                </span>
-                <span className="relative mt-4 block aspect-[512/216] overflow-hidden rounded-xl bg-[#0C225E]">
-                  {s.image && thumbsReady && (
-                    <Image
-                      src={s.image}
-                      alt={s.imageAlt || ""}
-                      fill
-                      sizes="25vw"
-                      className="object-cover transition-transform duration-500 group-hover/svc:scale-105 motion-reduce:transition-none"
-                    />
-                  )}
-                </span>
-              </Link>
-            ))}
+          <div className="mx-auto max-w-[1280px] px-12 py-8">
+            <div
+              className="grid gap-x-8"
+              style={{
+                gridTemplateColumns: `repeat(${Math.max(menuServices.length, 1)}, minmax(0, 1fr))`,
+              }}
+            >
+              {menuServices.map((s, i) => {
+                const label = s.menuLabel?.trim() || s.title;
+                const own = s.menuImage || s.image;
+                const src = own || borrowedSrc;
+                return (
+                  <Link
+                    key={s._id}
+                    href={`/services/${s.slug}`}
+                    onClick={onMenuLinkClick}
+                    // row-span-2 + subgrid: labels share one row and pictures share the next,
+                    // so pictures line up even if one label wraps to two lines
+                    className="group/svc relative row-span-2 grid grid-rows-subgrid rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+                  >
+                    {/* thin divider centred in the gap between columns */}
+                    {i > 0 && (
+                      <span
+                        aria-hidden
+                        className="absolute inset-y-0 -left-4 w-px bg-slate-200/70"
+                      />
+                    )}
+                    <span
+                      className={`${manrope.className} block text-[15px] font-bold leading-snug text-[#0C2268] transition-colors group-hover/svc:text-brand-blue`}
+                    >
+                      {label}
+                    </span>
+                    <span className="relative mt-4 block aspect-[4/5] overflow-hidden rounded-xl bg-gradient-to-br from-[#12307a] to-[#0C225E]">
+                      {src && thumbsReady ? (
+                        <Image
+                          src={src}
+                          alt={own ? s.menuImageAlt || s.imageAlt || "" : ""}
+                          fill
+                          sizes="240px"
+                          style={own ? hotspotStyle(s.menuImageHotspot) : undefined}
+                          className="object-cover transition-transform duration-500 group-hover/svc:scale-105 motion-reduce:transition-none"
+                        />
+                      ) : (
+                        !src && (
+                          // No picture anywhere yet: show the name instead of an empty box
+                          <span className="absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-white/90">
+                            {label}
+                          </span>
+                        )
+                      )}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -245,7 +278,7 @@ function HeaderBar({
               </Link>
               {item.menu && (
                 <ul className="mt-3 flex flex-col gap-3 border-l border-current/20 pl-4 text-base opacity-80">
-                  {services.slice(0, 4).map((s) => (
+                  {services.slice(0, 5).map((s) => (
                     <li key={s._id}>
                       <Link
                         href={`/services/${s.slug}`}

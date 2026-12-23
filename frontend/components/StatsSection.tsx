@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type Stat = {
   _key: string;
+  eyebrow?: string | null;
   value?: string | null;
   label?: string | null;
 };
@@ -63,6 +64,9 @@ function format(n: number, p: Parsed) {
 
 export default function StatsSection({ items, note }: Props) {
   const stats = (items ?? []).filter((s) => s?.value && s?.label);
+  // Only reserve the label row when at least one stat has an eyebrow,
+  // so older content without eyebrows keeps its tight layout.
+  const hasEyebrow = stats.some((s) => s.eyebrow?.trim());
   const sectionRef = useRef<HTMLElement>(null);
   // 1 = final numbers (server render, no-JS, reduced motion)
   const [progress, setProgress] = useState(1);
@@ -115,10 +119,24 @@ export default function StatsSection({ items, note }: Props) {
       className="bg-white py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-        <div className="overflow-hidden rounded-3xl border border-gray-200">
+        <div className="relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(105deg,#17327c_0%,#244598_45%,#2b6485_100%)] px-7 pb-7 pt-9 text-white shadow-[0_30px_60px_-30px_rgba(12,34,94,0.55)] sm:px-10 lg:px-16 lg:pb-7 lg:pt-12">
+          {/* decorative concentric rings (right side) */}
+          <svg
+            aria-hidden
+            viewBox="0 0 800 400"
+            preserveAspectRatio="xMaxYMid slice"
+            className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-3/4 md:w-2/3"
+          >
+            <g fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5">
+              <circle cx="575" cy="130" r="190" />
+              <circle cx="575" cy="130" r="265" />
+              <circle cx="575" cy="130" r="345" />
+            </g>
+          </svg>
+
           <div
             style={{ "--cols": stats.length } as CSSProperties}
-            className="grid grid-cols-1 divide-y divide-gray-200 md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] md:divide-x md:divide-y-0"
+            className="grid grid-cols-1 gap-12 md:gap-8 md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] lg:gap-14"
           >
             {stats.map((stat) => {
               const text = stat.value as string;
@@ -129,24 +147,35 @@ export default function StatsSection({ items, note }: Props) {
                     parsed,
                   )
                 : text;
+              const eyebrow = stat.eyebrow?.trim();
 
               return (
-                <div
-                  key={stat._key}
-                  className="group flex flex-col px-9 pb-9 pt-10 text-[#002060] transition-colors duration-300 hover:bg-[#F9F9FB]"
-                >
+                <div key={stat._key} className="group flex flex-col">
+                  {hasEyebrow && (
+                    <p className="flex min-h-5 items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-white sm:text-[13px]">
+                      {eyebrow && (
+                        <>
+                          <span
+                            aria-hidden
+                            className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-cyan"
+                          />
+                          {eyebrow}
+                        </>
+                      )}
+                    </p>
+                  )}
                   <p
                     aria-label={text}
-                    className="text-5xl font-bold leading-none tracking-tight tabular-nums lg:text-[3.75rem]"
+                    className={`${hasEyebrow ? "mt-8 lg:mt-11" : ""} text-5xl font-bold leading-none tracking-tight tabular-nums md:text-[2.6rem] lg:text-6xl xl:text-[4rem]`}
                   >
                     <span aria-hidden>{shown}</span>
                   </p>
-                  <p className="mt-6 text-base font-semibold lg:text-lg">
+                  <p className="mt-4 text-base font-semibold text-white lg:text-lg">
                     {stat.label}
                   </p>
                   <span
                     aria-hidden
-                    className="mt-12 h-0.5 w-8 rounded-full bg-brand-cyan transition-[width] duration-300 ease-out group-hover:w-16"
+                    className="mt-7 h-1 w-12 rounded-full bg-brand-cyan transition-[width] duration-300 ease-out group-hover:w-20 motion-reduce:transition-none lg:mt-10"
                   />
                 </div>
               );
@@ -154,7 +183,7 @@ export default function StatsSection({ items, note }: Props) {
           </div>
 
           {note && (
-            <p className="border-t border-gray-200 bg-[#F9F9FB] px-9 py-5 text-sm text-slate-400">
+            <p className="mt-9 border-t border-white/20 pt-5 text-sm text-white/85 lg:mt-12 lg:pt-6 lg:text-base">
               {note}
             </p>
           )}

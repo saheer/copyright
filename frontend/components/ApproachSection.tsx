@@ -118,7 +118,7 @@ export default async function ApproachSection({
   return (
     <section
       aria-labelledby="approach-heading"
-      className="bg-[#F5F7FB] py-16 lg:py-24"
+      className="bg-[#F5F7FB] py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         {/* Heading row */}
@@ -146,7 +146,7 @@ export default async function ApproachSection({
           {items.map((step, i) => (
             <div
               key={step._key}
-              className="flex items-center gap-6 px-8 py-10 lg:gap-5 lg:px-10 lg:py-12"
+              className="flex items-center gap-6 px-8 py-8 lg:gap-5 lg:px-8 lg:py-10"
             >
               <StepIcon step={step} index={i} />
               <span aria-hidden className="h-16 w-px shrink-0 bg-white/15" />
@@ -155,7 +155,7 @@ export default async function ApproachSection({
                   {step.title}
                 </h3>
                 {step.subtitle && (
-                  <p className="mt-2 text-base leading-snug text-[#818896] lg:text-lg">
+                  <p className="mt-2 text-base leading-snug text-[#9da3b0] lg:text-lg">
                     {step.subtitle}
                   </p>
                 )}

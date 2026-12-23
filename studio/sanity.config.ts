@@ -9,6 +9,7 @@ const singletons = [
   'home',
   'digitalFootprintPage',
   'contact',
+  'careersPage',
   'footer',
   'about',
   'servicesPage',
@@ -58,6 +59,12 @@ export default defineConfig({
               .title('Contact Us')
               .id('contact')
               .child(S.document().schemaType('contact').documentId('contact')),
+
+            S.listItem()
+              .title('Careers Page')
+              .id('careersPage')
+              .child(S.document().schemaType('careersPage').documentId('careersPage')),
+            S.documentTypeListItem('jobOpening').title('Job openings (Careers)'),
             S.divider(),
             S.listItem()
               .title('Footer (all pages)')

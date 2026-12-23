@@ -26,6 +26,7 @@ const DEFAULTS = {
     { label: "Digital Digest", url: "/digital-digest" },
     { label: "Digital Footprint", url: "/digital-footprint" },
     { label: "Contact Us", url: "/contact-us" },
+    { label: "Careers", url: "/careers" },
   ] as Item[],
   servicesTitle: "Services",
   services: [
@@ -57,6 +58,23 @@ function items<T extends LinkItem>(
 ) {
   const clean = (list ?? []).filter((i) => i?.label?.trim() && i?.url?.trim());
   return (clean.length > 0 ? clean : fallback) as (T & Item)[];
+}
+
+// Footer documents published before the Careers page existed don't list it, so it is
+// added right after "Contact Us" (or at the end when that link isn't there). Nothing
+// changes when the list already has /careers, or when the editor turned the link off
+// with "Hide the Careers link" in the Footer document.
+const CAREERS_LINK: Item = { label: "Careers", url: "/careers" };
+const isPath = (url: string, path: string) =>
+  url.trim().replace(/\/+$/, "").toLowerCase() === path;
+
+function withCareersLink<T extends Item>(list: T[], enabled: boolean): T[] {
+  if (!enabled || list.some((l) => isPath(l.url, "/careers"))) return list;
+  const i = list.findIndex((l) => isPath(l.url, "/contact-us"));
+  const careers = CAREERS_LINK as T;
+  return i === -1
+    ? [...list, careers]
+    : [...list.slice(0, i + 1), careers, ...list.slice(i + 1)];
 }
 
 // Internal paths use next/link; http(s) links open in a new tab
@@ -104,7 +122,10 @@ export default async function Footer() {
   const data = (await getFooter()) ?? {};
 
   const social = items<SocialItem>(data.socialLinks, DEFAULTS.social);
-  const indexLinks = items<LinkItem>(data.indexLinks, DEFAULTS.index);
+  const indexLinks = withCareersLink(
+    items<LinkItem>(data.indexLinks, DEFAULTS.index),
+    !data.hideCareersLink,
+  );
   const serviceLinks = items<LinkItem>(data.serviceLinks, DEFAULTS.services);
   const legalLinks = items<LinkItem>(data.legalLinks, DEFAULTS.legal);
 

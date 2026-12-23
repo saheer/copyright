@@ -9,6 +9,11 @@ type HeroProps = {
   heroButtonLink?: string | null;
   heroBackground?: string | null;
   heroBackgroundAlt?: string | null;
+  // "image" (default, also used by older documents) or "video"
+  heroMediaType?: "image" | "video" | null;
+  heroVideo?: string | null;
+  heroVideoMime?: string | null;
+  heroVideoPoster?: string | null;
 };
 
 export default function Hero({
@@ -19,21 +24,57 @@ export default function Hero({
   heroButtonLink,
   heroBackground,
   heroBackgroundAlt,
+  heroMediaType,
+  heroVideo,
+  heroVideoMime,
+  heroVideoPoster,
 }: HeroProps) {
   // Strip any trailing arrow typed in the CMS so only one "→" ever shows
   const buttonLabel = heroButtonText?.replace(/\s*[→➔➜]+\s*$/u, "").trim();
 
+  // Video only when it is selected AND a file exists; otherwise fall back to the image.
+  const videoSrc = heroMediaType === "video" ? heroVideo : null;
+  // Shown while the video loads, and instead of it for reduced-motion visitors.
+  const stillImage = videoSrc ? heroVideoPoster || heroBackground : heroBackground;
+
+  // Dev-only hint: "Video" is selected in Studio but no video URL reached the page
+  // (nothing uploaded, or the query is not returning it). The image is shown instead.
+  if (heroMediaType === "video" && !heroVideo && process.env.NODE_ENV !== "production") {
+    console.warn(
+      "[Hero] Background type is 'video' but no video URL was returned from Sanity; showing the image instead.",
+    );
+  }
+
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
-      {heroBackground && (
+      {stillImage && (
         <Image
-          src={heroBackground}
-          alt={heroBackgroundAlt || ""}
+          src={stillImage}
+          alt={videoSrc ? "" : heroBackgroundAlt || ""}
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
+      )}
+      {videoSrc && (
+        <>
+          <video
+            className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={stillImage || undefined}
+            disablePictureInPicture
+            aria-hidden="true"
+          >
+            <source src={videoSrc} type={heroVideoMime || "video/mp4"} />
+          </video>
+          {/* extra uniform dimming so white copy stays readable over moving footage */}
+          <div className="absolute inset-0 bg-slate-950/40" />
+        </>
       )}
       {/* darkening overlay for text legibility */}
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/20 to-transparent" />
