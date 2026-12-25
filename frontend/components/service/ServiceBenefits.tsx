@@ -8,6 +8,16 @@ type Item = {
   icon?: string | null;
 };
 
+// Desktop card widths. The list is a wrapping, centered flex row (gap-5 = 1.25rem), so
+// the layout follows the real number of cards and never leaves an empty slot:
+//   4 or more cards -> four equal cards per row (a short last row is centered)
+//   3, 2 or 1 cards -> the three-column width: 3 fill the row, 2 and 1 sit centered
+// Full class names are written out so Tailwind can see them.
+const DESKTOP_4 = "lg:w-[calc((100%_-_3.75rem)/4)]";
+const DESKTOP_3 = "lg:w-[calc((100%_-_2.5rem)/3)]";
+// Tablet: two per row (a lone last card is centered). Mobile: one per row.
+const TABLET_2 = "sm:w-[calc((100%_-_1.25rem)/2)]";
+
 export default function ServiceBenefits({
   heading,
   items,
@@ -17,6 +27,8 @@ export default function ServiceBenefits({
 }) {
   const cards = (items ?? []).filter((i) => i?.title?.trim());
   if (cards.length === 0) return null;
+
+  const desktopWidth = cards.length >= 4 ? DESKTOP_4 : DESKTOP_3;
 
   return (
     <section
@@ -31,11 +43,11 @@ export default function ServiceBenefits({
           {heading}
         </h2>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 flex flex-wrap justify-center gap-5">
           {cards.map((c) => (
             <li
               key={c._key}
-              className="flex flex-col items-center rounded-xl border border-white/10 bg-white/[0.04] px-7 py-9 text-center transition-colors duration-300 hover:border-brand-cyan/40 hover:bg-white/[0.07]"
+              className={`flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/[0.04] px-7 py-9 text-center transition-colors duration-300 hover:border-brand-cyan/40 hover:bg-white/[0.07] ${TABLET_2} ${desktopWidth}`}
             >
               <ServiceIcon src={c.icon} className="h-12 w-12" />
               <h3
