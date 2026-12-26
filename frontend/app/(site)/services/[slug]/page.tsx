@@ -8,16 +8,9 @@ import ServiceKeyFeatures from "@/components/service/ServiceKeyFeatures";
 import ServiceWhySection from "@/components/service/ServiceWhySection";
 import ServiceProtectGrid from "@/components/service/ServiceProtectGrid";
 import ServiceBenefits from "@/components/service/ServiceBenefits";
-import ServiceCoverGrid from "@/components/service/ServiceCoverGrid";
 import ServiceCtaBanner from "@/components/service/ServiceCtaBanner";
-import WhyChooseSection from "@/components/service/WhyChooseSection";
-import FaqAccordion from "@/components/service/FaqAccordion";
 import { SERVICES_FALLBACK } from "@/lib/services";
-import {
-  getService,
-  getServiceSlugs,
-  getServicesPage,
-} from "@/sanity/lib/getServices";
+import { getService, getServiceSlugs } from "@/sanity/lib/getServices";
 import { buildMetadata } from "@/sanity/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -92,32 +85,10 @@ function ServicePageSkeleton() {
 
 async function ServiceContent({ params }: Props) {
   const { slug } = await params;
-  const [service, shared] = await Promise.all([
-    getService(slug),
-    getServicesPage(), // the "Why Choose" block is shared by every service
-  ]);
+  const service = await getService(slug);
   if (!service) notFound();
 
   const lowerTitle = String(service.title).toLowerCase();
-  const faqs = (service.faqs ?? []).filter(
-    (f: { question?: string; answer?: string }) =>
-      f?.question?.trim() && f?.answer?.trim(),
-  );
-
-  // Structured data so search engines can show the questions as rich results
-  const faqJsonLd =
-    faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f: { question: string; answer: string }) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }
-      : null;
-
   return (
     <>
       <ServiceHero
@@ -163,12 +134,6 @@ async function ServiceContent({ params }: Props) {
         items={service.benefits}
       />
 
-      <ServiceCoverGrid
-        heading={service.coverHeading}
-        intro={service.coverIntro}
-        items={service.coverItems}
-      />
-
       <ServiceCtaBanner
         eyebrow={service.ctaEyebrow}
         heading={service.ctaHeading}
@@ -176,26 +141,6 @@ async function ServiceContent({ params }: Props) {
         buttonLabel={service.ctaButtonLabel}
         link={service.ctaLink}
       />
-
-      <WhyChooseSection
-        heading={service.whyChooseHeading || shared?.whyChooseHeading}
-        items={
-          service.whyChooseItems?.length
-            ? service.whyChooseItems
-            : shared?.whyChooseItems
-        }
-      />
-
-      <FaqAccordion heading={service.faqHeading} items={faqs} />
-
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
     </>
   );
 }

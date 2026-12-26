@@ -3,8 +3,15 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import FadeInWhenVisible from "@/components/FadeInWhenVisible";
 import ServiceListItem from "@/components/ServiceListItem";
+import ServiceCoverGrid from "@/components/service/ServiceCoverGrid";
+import WhyChooseSection from "@/components/service/WhyChooseSection";
+import FaqAccordion from "@/components/service/FaqAccordion";
 import { manrope } from "@/app/fonts";
-import { getServicesList, getServicesPage } from "@/sanity/lib/getServices";
+import {
+  getServicesHubSections,
+  getServicesList,
+  getServicesPage,
+} from "@/sanity/lib/getServices";
 import { hotspotStyle } from "@/lib/services";
 import { buildMetadata } from "@/sanity/lib/seo";
 import { getPageSeo } from "@/sanity/lib/getPageSeo";
@@ -23,13 +30,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const [pageData, list] = await Promise.all([
+  const [pageData, list, sections] = await Promise.all([
     getServicesPage(),
     getServicesList(),
+    getServicesHubSections(),
   ]);
   // Works even before the "Services Page" document is published
   const page = pageData ?? {};
   const services = Array.isArray(list) ? list : [];
+  const faqs = (sections?.faq?.items ?? []).filter(
+    (f: { question?: string; answer?: string }) =>
+      f?.question?.trim() && f?.answer?.trim(),
+  );
+
+  // Structured data so search engines can read the questions
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f: { question: string; answer: string }) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null;
 
   return (
     <>
@@ -107,6 +133,28 @@ export default async function ServicesPage() {
             </div>
           </section>
         </FadeInWhenVisible>
+
+        <ServiceCoverGrid
+          heading={sections?.cover?.heading}
+          intro={sections?.cover?.intro}
+          items={sections?.cover?.items}
+        />
+
+        <WhyChooseSection
+          heading={page.whyChooseHeading}
+          items={page.whyChooseItems}
+        />
+
+        <FaqAccordion heading={sections?.faq?.heading} items={faqs} />
+
+        {faqJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
       </main>
     </>
   );

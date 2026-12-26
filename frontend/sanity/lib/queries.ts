@@ -348,8 +348,7 @@ export const servicesPageQuery = groq`
       title,
       description,
       "icon": coalesce(icon.asset->url, icon)
-    },
-    coverItems[]{_key, title, description, "icon": coalesce(icon.asset->url, icon)}
+    }
   }
 `
 
@@ -408,6 +407,30 @@ export const servicesMenuQuery = groq`
   }
 `
 
+// "What we cover" and FAQ on /services. The Services Page content wins; while it
+// is empty, the first service (in display order) that still has the old content
+// is used, so the sections don't vanish before an editor fills in the new fields.
+const COVER_BLOCK = `
+  "heading": coverHeading,
+  "intro": coverIntro,
+  "items": coverItems[]{_key, title, description, "icon": coalesce(icon.asset->url, icon)}
+`
+const FAQ_BLOCK = `
+  "heading": faqHeading,
+  "items": faqs[]{_key, question, answer}
+`
+
+export const servicesHubSectionsQuery = groq`{
+  "cover": coalesce(
+    *[_type == "servicesPage" && count(coverItems) > 0][0]{${COVER_BLOCK}},
+    *[_type == "service" && defined(slug.current) && count(coverItems) > 0] | ${SERVICE_ORDER}[0]{${COVER_BLOCK}}
+  ),
+  "faq": coalesce(
+    *[_type == "servicesPage" && count(faqs) > 0][0]{${FAQ_BLOCK}},
+    *[_type == "service" && defined(slug.current) && count(faqs) > 0] | ${SERVICE_ORDER}[0]{${FAQ_BLOCK}}
+  )
+}`
+
 // /services/[slug]
 export const serviceBySlugQuery = groq`
   *[_type == "service" && slug.current == $slug][0]{
@@ -445,19 +468,11 @@ export const serviceBySlugQuery = groq`
     benefitsHeading,
     benefits[]{_key, title, description, "icon": coalesce(icon.asset->url, icon)},
 
-    coverHeading,
-    coverIntro,
-    coverItems[]{_key, title, description, "icon": coalesce(icon.asset->url, icon)},
-
     ctaEyebrow,
     ctaHeading,
     ctaText,
     ctaButtonLabel,
-    ctaLink,
-    whyChooseHeading,
-    whyChooseItems[]{_key, title, description, "icon": coalesce(icon.asset->url, icon)},
-    faqHeading,
-    faqs[]{_key, question, answer}
+    ctaLink
   }
 `
 

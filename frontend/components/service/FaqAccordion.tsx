@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { manrope } from "@/app/fonts";
 
 type Faq = { _key: string; question: string; answer: string };
@@ -14,19 +14,18 @@ export default function FaqAccordion({
 }) {
   // One question open at a time; the first one starts open, as in the design
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const uid = useId();
 
   if (items.length === 0) return null;
 
   return (
     <section
-      aria-labelledby={`${uid}-heading`}
+      aria-labelledby="service-faq-heading"
       className="bg-white py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
         <div className="mx-auto max-w-[920px]">
           <h2
-            id={`${uid}-heading`}
+            id="service-faq-heading"
             className={`${manrope.className} text-3xl font-bold leading-[1.1] tracking-tight text-[#002060] lg:text-[2.5rem]`}
           >
             {heading || "Frequently Asked Questions"}
@@ -35,8 +34,8 @@ export default function FaqAccordion({
           <div className="mt-10">
             {items.map((f, i) => {
               const open = openIndex === i;
-              const buttonId = `${uid}-q-${i}`;
-              const panelId = `${uid}-a-${i}`;
+              const buttonId = `service-faq-q-${i}`;
+              const panelId = `service-faq-a-${i}`;
               return (
                 <div
                   key={f._key}

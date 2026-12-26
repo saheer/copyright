@@ -3,6 +3,7 @@ import {client} from './client'
 import {
   serviceBySlugQuery,
   serviceSlugsQuery,
+  servicesHubSectionsQuery,
   servicesListQuery,
   servicesMenuQuery,
   servicesPageQuery,
@@ -23,6 +24,14 @@ export async function getServicesList() {
   cacheLife('minutes')
   cacheTag('services')
   return client.fetch(servicesListQuery)
+}
+
+// "What we cover" and FAQ shown on /services
+export async function getServicesHubSections() {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('services')
+  return client.fetch(servicesHubSectionsQuery)
 }
 
 // Header dropdown and "other solutions" cards

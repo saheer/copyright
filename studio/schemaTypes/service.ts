@@ -119,6 +119,15 @@ const descField = (rows = 3) =>
 
 // One document per service: feeds the /services cards, the header dropdown and the
 // full /services/<slug> detail page.
+// A field that is no longer shown on the service page
+const legacyField = (field: any) => ({
+  ...field,
+  initialValue: undefined,
+  readOnly: true,
+  hidden: ({value}: {value?: unknown}) => value === undefined,
+  deprecated: {reason: 'Moved to Services Page. Edit it there.'},
+})
+
 export default defineType({
   name: 'service',
   title: 'Service',
@@ -130,10 +139,10 @@ export default defineType({
     {name: 'why', title: '4 · Why do you need…'},
     {name: 'protect', title: '5 · What we protect'},
     {name: 'benefits', title: '6 · Benefits'},
-    {name: 'cover', title: '7 · What we cover'},
-    {name: 'cta', title: '8 · Call to action'},
-    {name: 'whyChoose', title: '9 · Why Choose (optional override)'},
-    {name: 'faq', title: '9 · FAQ'},
+    {name: 'cta', title: '7 · Call to action'},
+    {name: 'cover', title: 'Moved: What we cover'},
+    {name: 'whyChoose', title: 'Moved: Why Choose'},
+    {name: 'faq', title: 'Moved: FAQ'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
@@ -391,41 +400,6 @@ export default defineType({
       true,
     ),
 
-    // ---------- 7 · What we cover ----------
-    defineField({
-      name: 'coverHeading',
-      title: 'Section heading',
-      type: 'string',
-      group: 'cover',
-      initialValue: 'What we cover',
-    }),
-    defineField({
-      name: 'coverIntro',
-      title: 'Intro text (right of the heading)',
-      type: 'text',
-      rows: 2,
-      group: 'cover',
-    }),
-    objectList(
-      'coverItems',
-      'Items',
-      'cover',
-      'coverItem',
-      [
-        iconField,
-        titleField,
-        defineField({
-          name: 'description',
-          title: 'Description (optional)',
-          type: 'text',
-          rows: 2,
-        }),
-      ],
-      {icon: 'icon', title: 'title', subtitle: 'description'},
-      'Icon cards, 4 per row (8 fills two rows).',
-      true,
-    ),
-
     // ---------- 8 · Call to action ----------
     defineField({
       name: 'ctaEyebrow',
@@ -470,6 +444,43 @@ export default defineType({
             !v || /^(\/|https?:\/\/)/.test(v) || 'Start with / for a page on this site, or https://',
         ),
     }),
+    // Moved to Services Page. Kept read-only so existing content is not lost
+    // and can still be used as a fallback on /services.
+    ...[
+    // ---------- 7 · What we cover ----------
+    defineField({
+      name: 'coverHeading',
+      title: 'Section heading',
+      type: 'string',
+      group: 'cover',
+    }),
+    defineField({
+      name: 'coverIntro',
+      title: 'Intro text (right of the heading)',
+      type: 'text',
+      rows: 2,
+      group: 'cover',
+    }),
+    objectList(
+      'coverItems',
+      'Items',
+      'cover',
+      'coverItem',
+      [
+        iconField,
+        titleField,
+        defineField({
+          name: 'description',
+          title: 'Description (optional)',
+          type: 'text',
+          rows: 2,
+        }),
+      ],
+      {icon: 'icon', title: 'title', subtitle: 'description'},
+      'Icon cards, 4 per row (8 fills two rows).',
+      true,
+    ),
+
         // ---------- 9 · Why Choose (optional: overrides the shared list) ----------
     defineField({
       name: 'whyChooseHeading',
@@ -494,7 +505,6 @@ export default defineType({
       title: 'Section heading',
       type: 'string',
       group: 'faq',
-      initialValue: 'Frequently Asked Questions',
     }),
     objectList(
       'faqs',
@@ -519,6 +529,8 @@ export default defineType({
       {title: 'question', subtitle: 'answer'},
       'The first question opens by default. Drag to reorder.',
     ),
+    ].map(legacyField),
+
     defineField({name: 'seo', title: 'SEO', type: 'seoFields', group: 'seo'}),
   ],
   orderings: [

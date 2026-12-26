@@ -1,15 +1,17 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {createElement} from 'react'
 import {InlineSvgPreviewItem} from '@focus-reactive/sanity-plugin-inline-svg-input'
-// Singleton: texts of the /services listing page, plus the "Why Choose Copyright
-// Integrity" block that is shown on every service detail page.
+// Singleton: everything on the /services page apart from the service cards,
+// including "What we cover", "Why Choose Copyright Integrity" and the FAQ.
 export default defineType({
   name: 'servicesPage',
   title: 'Services Page',
   type: 'document',
   groups: [
     {name: 'listing', title: 'Services listing page', default: true},
-    {name: 'whyChoose', title: 'Shared: Why Choose (all service pages)'},
+    {name: 'cover', title: 'What we cover'},
+    {name: 'whyChoose', title: 'Why Choose'},
+    {name: 'faq', title: 'FAQ'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
@@ -63,7 +65,46 @@ export default defineType({
       initialValue: 'Explore Solution',
     }),
 
-    // ---------- Shared on every service detail page ----------
+    // ---------- What we cover ----------
+    defineField({
+      name: 'coverHeading',
+      title: 'Heading',
+      type: 'string',
+      group: 'cover',
+      initialValue: 'What we cover',
+    }),
+    defineField({
+      name: 'coverIntro',
+      title: 'Intro text (right of the heading)',
+      type: 'text',
+      rows: 2,
+      group: 'cover',
+    }),
+    defineField({
+      name: 'coverItems',
+      title: 'Items',
+      type: 'array',
+      group: 'cover',
+      description: 'Icon cards, 4 per row (8 fills two rows).',
+      of: [
+        defineArrayMember({
+          name: 'coverItem',
+          type: 'object',
+          fields: [
+            defineField({name: 'icon', title: 'Icon (SVG)', type: 'inlineSvg'}),
+            defineField({name: 'title', title: 'Title', type: 'string', validation: (r) => r.required()}),
+            defineField({name: 'description', title: 'Description (optional)', type: 'text', rows: 2}),
+          ],
+          preview: {select: {icon: 'icon', title: 'title', subtitle: 'description'}},
+          components: {
+            preview: (p: any) =>
+              createElement(InlineSvgPreviewItem, {icon: p.icon, title: p.title, subtitle: p.subtitle}),
+          },
+        }),
+      ],
+    }),
+
+    // ---------- Why Choose ----------
     defineField({
       name: 'whyChooseHeading',
       title: 'Heading',
@@ -92,6 +133,32 @@ export default defineType({
             defineField({              name: 'description',              title: 'Description (optional)',              type: 'text',              rows: 2,              description: 'Shown under the title. Leave empty to match the design (title only).',            }),
           ],
           preview: {select: {icon: 'icon', title: 'title', subtitle: 'description'}},          components: {            preview: (p: any) =>              createElement(InlineSvgPreviewItem, {icon: p.icon, title: p.title, subtitle: p.subtitle}),          },
+        }),
+      ],
+    }),
+    // ---------- FAQ ----------
+    defineField({
+      name: 'faqHeading',
+      title: 'Heading',
+      type: 'string',
+      group: 'faq',
+      initialValue: 'Frequently Asked Questions',
+    }),
+    defineField({
+      name: 'faqs',
+      title: 'Questions',
+      type: 'array',
+      group: 'faq',
+      description: 'The first question opens by default. Drag to reorder.',
+      of: [
+        defineArrayMember({
+          name: 'faq',
+          type: 'object',
+          fields: [
+            defineField({name: 'question', title: 'Question', type: 'string', validation: (r) => r.required()}),
+            defineField({name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (r) => r.required()}),
+          ],
+          preview: {select: {title: 'question', subtitle: 'answer'}},
         }),
       ],
     }),
