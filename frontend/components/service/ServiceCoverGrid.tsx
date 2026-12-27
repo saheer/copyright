@@ -40,19 +40,19 @@ export default function ServiceCoverGrid({
           )}
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-3 gap-3 lg:grid-cols-5">
           {cards.map((c) => (
             <li
               key={c._key}
-              className="flex min-h-[140px] flex-col items-center justify-center gap-4 rounded-xl border border-[#E3E9F3] bg-white p-6 text-center transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_-24px_rgba(10,26,58,0.3)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group flex min-h-[210px] flex-col items-center justify-center gap-4 rounded-xl bg-[#002060] p-6 text-center text-white transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:bg-[#002b7a] hover:shadow-[0_24px_48px_-20px_rgba(0,32,96,0.45)] focus-within:-translate-y-1.5 focus-within:bg-[#002b7a] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <ServiceIcon src={c.icon} className="h-10 w-10" />
+              <ServiceIcon src={c.icon} className="h-16 w-16 mb-3" />
               <div>
-                <h3 className="text-[13px] font-semibold leading-snug text-[#0C2268]">
+                <h3 className="text-[15px] font-semibold leading-snug text-white">
                   {c.title}
                 </h3>
                 {c.description && (
-                  <p className="mt-1.5 text-[12px] leading-[1.55] text-[#5B6F94]">
+                  <p className="mt-1.5 text-[13px] leading-[1.55] text-white">
                     {c.description}
                   </p>
                 )}
