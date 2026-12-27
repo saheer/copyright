@@ -35,6 +35,13 @@ const DEFAULTS = {
     { label: "Brand Protection", url: "/services" },
     { label: "Research & Advisory", url: "/services" },
   ] as Item[],
+  supportTitle: "Support",
+  support: [
+    {
+      label: "Copyright & Account Suspension FAQs",
+      url: "/copyright-account-suspension-faqs",
+    },
+  ] as Item[],
   copyright: "© 2026 Copyright Integrity International. All rights reserved.",
   legal: [
     { label: "Privacy Policy", url: "/privacy-policy" },
@@ -119,7 +126,8 @@ const headingCls =
   "text-sm font-semibold uppercase tracking-[0.2em] text-[#38A9EA]";
 
 export default async function Footer() {
-  const data = (await getFooter()) ?? {};
+  const published = await getFooter();
+  const data = published ?? {};
 
   const social = items<SocialItem>(data.socialLinks, DEFAULTS.social);
   const indexLinks = withCareersLink(
@@ -128,13 +136,26 @@ export default async function Footer() {
   );
   const serviceLinks = items<LinkItem>(data.serviceLinks, DEFAULTS.services);
   const legalLinks = items<LinkItem>(data.legalLinks, DEFAULTS.legal);
+  // The default only applies while there is no Footer document at all, so editors
+  // can remove the whole column by emptying "Support links" in Studio.
+  const supportLinks = items<LinkItem>(
+    published ? data.supportLinks : DEFAULTS.support,
+    [],
+  );
 
   return (
     <footer className="mt-auto bg-[#031236] text-white">
       <div className="mx-auto max-w-[1338px] px-6 pb-10 pt-14 lg:px-12">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.53fr)_minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-0">
+        {/* Without support links the Services column takes over their space */}
+        <div
+          className={`grid gap-12 sm:grid-cols-2 lg:gap-0 ${
+            supportLinks.length > 0
+              ? "lg:grid-cols-[minmax(0,1.53fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]"
+              : "lg:grid-cols-[minmax(0,1.53fr)_minmax(0,1fr)_minmax(0,1.9fr)]"
+          }`}
+        >
           {/* Brand: logo, description, social */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="sm:col-span-2 lg:col-span-1 lg:pr-8">
             <Link
               href="/"
               aria-label="Copyright Integrity International – Home"
@@ -201,6 +222,24 @@ export default async function Footer() {
               ))}
             </ul>
           </nav>
+
+          {/* Support */}
+          {supportLinks.length > 0 && (
+            <nav aria-labelledby="footer-support-heading">
+              <h2 id="footer-support-heading" className={headingCls}>
+                {data.supportTitle?.trim() || DEFAULTS.supportTitle}
+              </h2>
+              <ul className="mt-[1.65rem] space-y-3">
+                {supportLinks.map((l) => (
+                  <li key={`${l.label}-${l.url}`}>
+                    <FooterLink href={l.url} className={linkCls}>
+                      {l.label}
+                    </FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
 
         {/* Bottom bar */}

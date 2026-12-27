@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { manrope } from "@/app/fonts";
 import ServiceCardMedia from "@/components/ServiceCardMedia";
-import { hotspotStyle, type ServiceCardData } from "@/lib/services";
+import { hotspotStyle, resolveCardLink, type ServiceCardData } from "@/lib/services";
 
 type Props = {
   service: ServiceCardData;
@@ -21,6 +21,29 @@ export default function ServiceListItem({
   // Video only when it is selected AND a file exists; otherwise the image card renders as before.
   const videoSrc = service.cardMediaType === "video" ? service.cardVideo : null;
 
+  // Hub card text: full title and button come from Sanity, with safe fallbacks
+  const heading = service.hubTitle?.trim() || service.title;
+  const cta = resolveCardLink(service.ctaHref, service.slug);
+  const ctaText = service.ctaLabel?.trim() || exploreLabel || "Explore Solution";
+  const ctaClass =
+    "group/link mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue transition-colors hover:text-[#0E2F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
+  const ctaContent = (
+    <>
+      {ctaText}
+      <span
+        aria-hidden
+        className="transition-transform duration-300 group-hover/link:translate-x-1 motion-reduce:transition-none"
+      >
+        →
+      </span>
+      <span className="sr-only">
+        {" "}
+        – {heading}
+        {cta.external ? " (opens in a new tab)" : ""}
+      </span>
+    </>
+  );
+
   return (
     <article
       className={`group/card grid overflow-hidden rounded-2xl border border-[#DDE6F2] bg-white transition-shadow duration-300 hover:shadow-[0_24px_60px_-30px_rgba(10,26,58,0.35)] ${
@@ -36,7 +59,7 @@ export default function ServiceListItem({
       >
         {videoSrc ? (
           <ServiceCardMedia
-            title={service.title}
+            title={heading}
             still={service.cardPoster || service.image}
             hotspot={service.cardPoster ? service.cardPosterHotspot : service.hotspot}
             video={videoSrc}
@@ -63,7 +86,7 @@ export default function ServiceListItem({
         <h3
           className={`${manrope.className} text-[1.65rem] font-bold leading-tight tracking-[-0.01em] text-[#0C2268] lg:text-[2rem]`}
         >
-          {service.title}
+          {heading}
         </h3>
         {service.shortDescription && (
           <p className="mt-5 max-w-[560px] text-[15px] leading-[1.75] text-[#2A4879]">
@@ -88,19 +111,20 @@ export default function ServiceListItem({
           </ul>
         )}
 
-        <Link
-          href={`/services/${service.slug}`}
-          className="group/link mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue transition-colors hover:text-[#0E2F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-        >
-          {exploreLabel || "Explore Solution"}
-          <span
-            aria-hidden
-            className="transition-transform duration-300 group-hover/link:translate-x-1 motion-reduce:transition-none"
+        {cta.external ? (
+          <a
+            href={cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={ctaClass}
           >
-            →
-          </span>
-          <span className="sr-only"> – {service.title}</span>
-        </Link>
+            {ctaContent}
+          </a>
+        ) : (
+          <Link href={cta.href} className={ctaClass}>
+            {ctaContent}
+          </Link>
+        )}
       </div>
     </article>
   );

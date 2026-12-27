@@ -269,6 +269,8 @@ export const footerQuery = groq`
     hideCareersLink,
     servicesTitle,
     serviceLinks[]{label, url},
+    supportTitle,
+    supportLinks[]{label, url},
     copyright,
     legalLinks[]{label, url}
   }

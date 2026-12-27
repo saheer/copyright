@@ -32,14 +32,80 @@ export default defineType({
       initialValue:
         'Our monitoring, investigation and enforcement work spans major markets across every continent — wherever digital content is created, distributed and consumed.',
     }),
+    // ---------- Hero background: Video (default) or Image ----------
+    defineField({
+      name: 'heroMediaType',
+      title: 'Hero background',
+      type: 'string',
+      group: 'listing',
+      description:
+        'Video plays muted on a loop behind the heading. The other upload is kept, just not shown. If the chosen media is missing, the other one is shown instead.',
+      options: {
+        list: [
+          {title: 'Video', value: 'video'},
+          {title: 'Image', value: 'image'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'video',
+      validation: (r) =>
+        r
+          .custom((value, context) => {
+            const doc = context.document as Record<string, any> | undefined
+            const hasVideo = !!(doc?.heroVideo?.asset || doc?.heroVideoUrl)
+            const hasImage = !!doc?.heroBackground?.asset
+            if ((value ?? 'video') === 'video' && !hasVideo)
+              return hasImage
+                ? 'No video added yet: the hero image is shown instead.'
+                : 'No video or image added yet.'
+            if (value === 'image' && !hasImage)
+              return hasVideo
+                ? 'No image added yet: the video is shown instead.'
+                : 'No image or video added yet.'
+            return true
+          })
+          .warning(),
+    }),
+    defineField({
+      name: 'heroVideo',
+      title: 'Hero video file',
+      type: 'file',
+      group: 'listing',
+      description:
+        'MP4 (H.264) or WebM, muted loop, so no sound is needed. Keep it short (10–20 s), 1080p or lower and under about 10 MB.',
+      options: {accept: 'video/mp4,video/webm'},
+      hidden: ({document}) => document?.heroMediaType === 'image',
+    }),
+    defineField({
+      name: 'heroVideoUrl',
+      title: 'Or hero video URL',
+      type: 'url',
+      group: 'listing',
+      description: 'Direct https link to an .mp4 / .webm file. Only used when no video file is uploaded.',
+      validation: (r) => r.uri({scheme: ['https']}),
+      hidden: ({document}) => document?.heroMediaType === 'image',
+    }),
+    defineField({
+      name: 'heroPosterImage',
+      title: 'Video poster image (optional)',
+      type: 'image',
+      group: 'listing',
+      options: {hotspot: true},
+      description:
+        'Shown while the video loads, for visitors who prefer reduced motion, and if the video cannot play. Leave empty to use the hero image.',
+      hidden: ({document}) => document?.heroMediaType === 'image',
+    }),
     defineField({
       name: 'heroBackground',
       title: 'Hero background image',
       type: 'image',
       group: 'listing',
       options: {hotspot: true},
-      description: 'A dark navy tint is added automatically so the text stays readable.',
+      description:
+        'Shown when "Image" is selected, and as the fallback picture when a video is missing. A dark navy tint is added automatically so the text stays readable.',
       fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
+      hidden: ({document}) => document?.heroMediaType === 'video',
     }),
     defineField({
       name: 'introHeading',
@@ -165,4 +231,4 @@ export default defineType({
     defineField({name: 'seo', title: 'SEO', type: 'seoFields', group: 'seo'}),
   ],
   preview: {prepare: () => ({title: 'Services Page'})},
-})
+}) 

@@ -132,17 +132,7 @@ export default defineType({
       {label: 'Digital Digest', url: '/digital-digest'},
       {label: 'Digital Footprint', url: '/digital-footprint'},
       {label: 'Contact Us', url: '/contact-us'},
-      {label: 'Careers', url: '/careers'},
     ]),
-    defineField({
-      name: 'hideCareersLink',
-      title: 'Hide the Careers link',
-      type: 'boolean',
-      group: 'links',
-      description:
-        'Footers saved before the Careers page existed get a “Careers” link right after “Contact Us” automatically. Turn this on to remove it. (Editing the Index links list above is not enough: the link is only added when it is missing from the list.)',
-      initialValue: false,
-    }),
     defineField({
       name: 'servicesTitle',
       title: 'Services column title',
@@ -155,6 +145,17 @@ export default defineType({
       {label: 'Video & Mobile Content', url: '/services'},
       {label: 'Brand Protection', url: '/services'},
       {label: 'Research & Advisory', url: '/services'},
+    ]),
+
+    defineField({
+      name: 'supportTitle',
+      title: 'Support column title',
+      type: 'string',
+      group: 'links',
+      initialValue: 'Support',
+    }),
+    linkList('supportLinks', 'Support links', [
+      {label: 'Copyright & Account Suspension FAQs', url: '/copyright-account-suspension-faqs'},
     ]),
 
     // ---------- Bottom bar ----------
@@ -171,7 +172,7 @@ export default defineType({
     ]),
   ].map((field) => {
     // put the two link-list fields into their groups
-    if (['indexLinks', 'serviceLinks'].includes(field.name)) return {...field, group: 'links'}
+    if (['indexLinks', 'serviceLinks', 'supportLinks'].includes(field.name)) return {...field, group: 'links'}
     if (field.name === 'legalLinks') return {...field, group: 'bottom'}
     return field
   }),

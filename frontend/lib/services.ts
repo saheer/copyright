@@ -28,7 +28,20 @@ export type ServiceCardData = ServiceMenuItem & {
   // Optional poster for the card video; falls back to `image`
   cardPoster?: string | null;
   cardPosterHotspot?: Hotspot;
+  // /services hub card only. All optional: older documents have none of them.
+  hubTitle?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
 };
+
+// Where a hub card's button goes: the editor's link if it is a site path or an
+// https URL, otherwise (empty, or anything else, e.g. javascript:) the service page.
+export function resolveCardLink(href: string | null | undefined, slug: string) {
+  const value = href?.trim();
+  if (value && /^\/(?!\/)/.test(value)) return { href: value, external: false };
+  if (value && /^https?:\/\//i.test(value)) return { href: value, external: true };
+  return { href: `/services/${slug}`, external: false };
+}
 
 // Banner text on /services/[slug]: the big short name and the caption beside it
 export type ServiceHeroText = {

@@ -90,7 +90,7 @@ function HeaderBar({
 
   return (
     <>
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-6 py-6 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1338px] items-center justify-between px-6 py-6 lg:px-12">
         <Link
           href="/"
           aria-label="Copyright Integrity International – Home"
@@ -110,7 +110,7 @@ function HeaderBar({
 
         <nav
           aria-label="Main"
-          className="hidden flex-1 items-center justify-center gap-6 text-[15px] lg:flex xl:gap-10 xl:text-[17px]"
+          className="hidden shrink-0 items-center justify-end gap-6 text-[15px] lg:flex xl:gap-10 xl:text-[17px]"
         >
           {NAV.map((item) =>
             item.menu ? (
@@ -197,7 +197,7 @@ function HeaderBar({
         }`}
       >
         <div className="border-t border-slate-200/70 bg-[#FAFBFD] text-[#0a1a3a] shadow-[0_24px_40px_-24px_rgba(10,26,58,0.35)]">
-          <div className="mx-auto max-w-[1280px] px-12 py-8">
+          <div className="mx-auto w-full max-w-[1338px] px-12 py-8">
             <div
               className="grid gap-x-8"
               style={{

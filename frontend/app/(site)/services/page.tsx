@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+//import Image from "next/image";
+import HeroMedia from "@/components/HeroMedia";
 import Header from "@/components/Header";
 import FadeInWhenVisible from "@/components/FadeInWhenVisible";
 import ServiceListItem from "@/components/ServiceListItem";
@@ -12,7 +13,7 @@ import {
   getServicesList,
   getServicesPage,
 } from "@/sanity/lib/getServices";
-import { hotspotStyle } from "@/lib/services";
+//import { hotspotStyle } from "@/lib/services";
 import { buildMetadata } from "@/sanity/lib/seo";
 import { getPageSeo } from "@/sanity/lib/getPageSeo";
 
@@ -64,15 +65,15 @@ export default async function ServicesPage() {
         {/* Hero */}
         <section className="relative isolate overflow-hidden bg-[#031236]">
           {page.heroBackground && (
-            <Image
-              src={page.heroBackground}
-              alt={page.heroBackgroundAlt || ""}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              style={hotspotStyle(page.heroHotspot)}
-              className="object-cover"
+            <HeroMedia
+              mediaType={page.heroMediaType}
+              image={page.heroBackground}
+              imageAlt={page.heroBackgroundAlt}
+              hotspot={page.heroHotspot}
+              video={page.heroVideo}
+              videoMime={page.heroVideoMime}
+              poster={page.heroPoster}
+              posterHotspot={page.heroPosterHotspot}
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-r from-[#020D2B]/90 via-[#031236]/75 to-[#031236]/50" />

@@ -45,9 +45,9 @@ export default function WhyChooseSection({
           {cards.map((c) => (
             <li
               key={c._key}
-              className="flex min-h-[188px] flex-col items-center justify-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-9 text-center transition-colors duration-300 hover:border-brand-cyan/40 hover:bg-white/[0.06]"
+              className="flex min-h-[188px] flex-col items-center justify-center gap-5 rounded-2xl border border-white/5 bg-white/[0.01] px-6 py-9 text-center transition-colors duration-300 hover:border-brand-cyan/40 hover:bg-white/[0.06]"
             >
-              <ServiceIcon src={c.icon} className="h-14 w-14" />
+              <ServiceIcon src={c.icon} className="h-18 w-18" />
               <div>
                 <h3 className="text-[15px] font-semibold text-white">
                   {c.title}
