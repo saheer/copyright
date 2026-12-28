@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-//import Image from "next/image";
 import HeroMedia from "@/components/HeroMedia";
 import Header from "@/components/Header";
 import FadeInWhenVisible from "@/components/FadeInWhenVisible";
@@ -13,7 +12,6 @@ import {
   getServicesList,
   getServicesPage,
 } from "@/sanity/lib/getServices";
-//import { hotspotStyle } from "@/lib/services";
 import { buildMetadata } from "@/sanity/lib/seo";
 import { getPageSeo } from "@/sanity/lib/getPageSeo";
 
@@ -64,18 +62,17 @@ export default async function ServicesPage() {
       <main>
         {/* Hero */}
         <section className="relative isolate overflow-hidden bg-[#031236]">
-          {page.heroBackground && (
-            <HeroMedia
-              mediaType={page.heroMediaType}
-              image={page.heroBackground}
-              imageAlt={page.heroBackgroundAlt}
-              hotspot={page.heroHotspot}
-              video={page.heroVideo}
-              videoMime={page.heroVideoMime}
-              poster={page.heroPoster}
-              posterHotspot={page.heroPosterHotspot}
-            />
-          )}
+          {/* Always mounted: a video must show even when no hero image was uploaded */}
+          <HeroMedia
+            mediaType={page.heroMediaType}
+            image={page.heroBackground}
+            imageAlt={page.heroBackgroundAlt}
+            hotspot={page.heroHotspot}
+            video={page.heroVideo}
+            videoMime={page.heroVideoMime}
+            poster={page.heroPoster}
+            posterHotspot={page.heroPosterHotspot}
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-[#020D2B]/90 via-[#031236]/75 to-[#031236]/50" />
 
           <div className="relative z-10 mx-auto max-w-[1338px] px-6 pb-20 pt-40 lg:px-12 lg:pb-28 lg:pt-[11rem]">
