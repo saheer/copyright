@@ -86,7 +86,7 @@ export default async function ServicesSection({
   return (
     <section
       aria-labelledby="services-heading"
-      className="bg-[#F5F7FB] pb-16 lg:pb-24"
+      className="bg-[#FFF] py-16 lg:pb-24"
     >
       <div className="mx-auto max-w-[1280px] px-8 lg:px-15">
         <div className="relative overflow-hidden rounded-3xl border border-brand-cyan/25 bg-[#03112D] bg-[radial-gradient(ellipse_at_top_right,rgba(0,174,239,0.16),transparent_55%)] px-6 py-14 shadow-[0_0_70px_-25px_rgba(0,174,239,0.45)] lg:px-12 lg:py-20">

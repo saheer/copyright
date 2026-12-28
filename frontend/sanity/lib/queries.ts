@@ -34,6 +34,8 @@ export const pageSeoQuery = groq`
 
 export const homeQuery = groq`
   *[_type == "home"][0]{
+    "footprintSection": {"heading": footprintHeading, "subtitle": footprintSubtitle},
+    "digestSection": {"heading": digestHeading, "subtitle": digestSubtitle},
     heroHeadingWhite,
     heroHeadingBlue,
     heroDescription,
@@ -52,7 +54,7 @@ export const homeQuery = groq`
       "width": asset->metadata.dimensions.width,
       "height": asset->metadata.dimensions.height
     },
-    "stats": statsItems[]{_key, value, label},
+    "stats": statsItems[]{_key, eyebrow, value, label},
     statsNote,
     "landscape": {
       "heading": landscapeHeading,
@@ -113,6 +115,27 @@ export const homeQuery = groq`
         "iconType": iconFile.asset->mimeType
       }
     },
+    "events": {
+      "eyebrow": eventsEyebrow,
+      "headingWhite": eventsHeadingWhite,
+      "headingBlue": eventsHeadingBlue,
+      "description": eventsDescription,
+      "footnote": eventsFootnote,
+      // The 3 latest by event date, however many exist
+      "items": *[_type == "recentEvent" && defined(title)]
+        | order(eventDate desc, _createdAt desc)[0...3]{
+          _id,
+          title,
+          excerpt,
+          eventDate,
+          statusBadge,
+          categoryTag,
+          footerLabel,
+          "image": image.asset->url,
+          "imageAlt": image.alt,
+          "hotspot": image.hotspot{x, y}
+        }
+    },
     "testimonials": {
       "heading": testimonialsHeading,
       "subtitle": testimonialsSubtitle,
@@ -138,11 +161,9 @@ export const homeQuery = groq`
 //    same order.
 const NEWEST_FIRST = 'order(coalesce(postedAt, "1970-01-01T00:00:00Z") desc, _key)'
 
-// Home page section: heading/subtitle for the Home page + the 3 newest posts
+// Home page section: the follow button + the 3 newest posts (headings come from homeQuery)
 export const footprintHomeQuery = groq`
   *[_type == "digitalFootprintPage"][0]{
-    "heading": homeHeading,
-    "subtitle": homeSubtitle,
     buttonText,
     buttonLink,
     "posts": posts[defined(text)] | ${NEWEST_FIRST}[0...3]{

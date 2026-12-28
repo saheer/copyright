@@ -14,6 +14,8 @@ export default defineType({
     {name: 'services', title: 'Our Services'},
     {name: 'events', title: 'Recent Events'},
     {name: 'testimonials', title: 'Client Speak (Testimonials)'},
+    {name: 'footprint', title: 'Digital Footprint'},
+    {name: 'digest', title: 'Digital Digest'},
     {name: 'newsletter', title: 'Newsletter Section'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -468,7 +470,7 @@ export default defineType({
       group: 'services',
       initialValue: '/service',
     }),
-    // ---------- Recent events (Home Page listing; display cards, no detail pages yet) ----------
+    // ---------- Recent events (heading and footnote; the cards are "recentEvent" documents) ----------
     defineField({
       name: 'eventsEyebrow',
       title: 'Small label above the heading',
@@ -499,101 +501,13 @@ export default defineType({
       initialValue: 'A look at the latest events we’ve helped protect — and what’s coming next.',
     }),
     defineField({
-      name: 'events',
-      title: 'Events',
-      type: 'array',
+      name: 'eventsFootnote',
+      title: 'Footer note below the cards',
+      type: 'text',
+      rows: 2,
       group: 'events',
       description:
-        'Cards are shown in this order (drag to reorder). Untick “Show on Home Page” to hide a card without deleting it. Up to 6 cards.',
-      of: [
-        {
-          type: 'object',
-          name: 'eventCard',
-          title: 'Event',
-          fields: [
-            defineField({
-              name: 'show',
-              title: 'Show on Home Page',
-              type: 'boolean',
-              initialValue: true,
-            }),
-            defineField({
-              name: 'status',
-              title: 'Status',
-              type: 'string',
-              description: 'Controls the pill on the image and the card colour.',
-              options: {
-                list: [
-                  {title: 'Recently covered', value: 'recent'},
-                  {title: 'Up next', value: 'upnext'},
-                ],
-                layout: 'radio',
-                direction: 'horizontal',
-              },
-              initialValue: 'recent',
-            }),
-            defineField({
-              name: 'statusLabel',
-              title: 'Custom status text (optional)',
-              type: 'string',
-              description: 'Replaces the pill text, e.g. “This weekend”. Leave empty to use the status name.',
-            }),
-            defineField({
-              name: 'category',
-              title: 'Category label',
-              type: 'string',
-              description: 'Shown over the bottom of the image, e.g. Cricket, Live Sport, Live Event.',
-            }),
-            defineField({
-              name: 'date',
-              title: 'Date',
-              type: 'date',
-              options: {dateFormat: 'D MMMM YYYY'},
-            }),
-            defineField({
-              name: 'title',
-              title: 'Title',
-              type: 'string',
-              validation: (r) => r.required(),
-            }),
-            defineField({
-              name: 'description',
-              title: 'Short description',
-              type: 'text',
-              rows: 3,
-            }),
-            defineField({
-              name: 'image',
-              title: 'Image',
-              type: 'image',
-              options: {hotspot: true},
-              fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
-            }),
-            defineField({
-              name: 'coverageLabel',
-              title: 'Bottom label (optional)',
-              type: 'string',
-              description:
-                'Leave empty for the default: “Event Coverage” (recently covered) or “Upcoming Coverage” (up next).',
-            }),
-          ],
-          preview: {
-            select: {title: 'title', date: 'date', status: 'status', media: 'image', show: 'show'},
-            prepare: ({title, date, status, media, show}) => ({
-              title,
-              subtitle: [
-                show === false ? 'Hidden' : null,
-                status === 'upnext' ? 'Up next' : 'Recently covered',
-                date,
-              ]
-                .filter(Boolean)
-                .join(' · '),
-              media,
-            }),
-          },
-        },
-      ],
-      validation: (r) => r.max(6),
+        'Optional. The cards themselves are managed under “Recent Events” in the main content list: the 3 with the latest event date are shown.',
     }),
 
     // ---------- Client Speak: testimonials slider ----------
@@ -713,6 +627,41 @@ export default defineType({
       description: 'Direct https link to an .mp4 / .webm file. Only used when no video file is uploaded.',
       validation: (r) => r.uri({scheme: ['https']}),
       hidden: ({document}) => document?.newsletterBackgroundType !== 'video',
+    }),
+    // Headings only: the cards come from "Digital Footprint Page" and "Digital Digest posts"
+    defineField({
+      name: 'footprintHeading',
+      title: 'Section heading',
+      type: 'string',
+      group: 'footprint',
+      description:
+        'The cards are the 3 newest posts from Digital Footprint Page → LinkedIn posts. Leave empty to show "Our Digital Footprint".',
+      initialValue: 'Our Digital Footprint',
+    }),
+    defineField({
+      name: 'footprintSubtitle',
+      title: 'Section subtitle',
+      type: 'string',
+      group: 'footprint',
+      initialValue: 'Follow Copyright Integrity and Make an impression',
+    }),
+    defineField({
+      name: 'digestHeading',
+      title: 'Section heading',
+      type: 'string',
+      group: 'digest',
+      description:
+        'The cards are the 3 newest Digital Digest posts. Leave empty to show "Your Weekly Digital Digest."',
+      initialValue: 'Your Weekly Digital Digest.',
+    }),
+    defineField({
+      name: 'digestSubtitle',
+      title: 'Section subtitle',
+      type: 'text',
+      rows: 3,
+      group: 'digest',
+      initialValue:
+        'For the latest insights on IP protection, digital piracy, brand protection as they emerge from the digital matrix.',
     }),
     defineField({name: 'seo', title: 'SEO', type: 'seoFields', group: 'seo'}),
   ],

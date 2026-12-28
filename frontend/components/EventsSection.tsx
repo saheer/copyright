@@ -2,14 +2,13 @@ import Image from "next/image";
 import { manrope } from "@/app/fonts";
 
 type EventItem = {
-  _key: string;
-  status?: "recent" | "upnext" | null;
-  statusLabel?: string | null;
-  category?: string | null;
-  date?: string | null;
+  _id: string;
   title?: string | null;
-  description?: string | null;
-  coverageLabel?: string | null;
+  excerpt?: string | null;
+  eventDate?: string | null;
+  statusBadge?: string | null;
+  categoryTag?: string | null;
+  footerLabel?: string | null;
   image?: string | null;
   imageAlt?: string | null;
   hotspot?: { x: number; y: number } | null;
@@ -20,6 +19,7 @@ type Props = {
   headingWhite?: string | null;
   headingBlue?: string | null;
   description?: string | null;
+  footnote?: string | null;
   items?: EventItem[] | null;
 };
 
@@ -55,74 +55,71 @@ function CalendarIcon() {
 }
 
 /**
- * Home Page "recent events" listing. Display cards only: there are no detail
- * pages yet, so nothing here is a link. When an Events detail page is added
- * later, wrap the card in a <Link> and add `slug` to the query projection.
+ * Home Page "recent events" cards. Events have no detail pages, so nothing here
+ * is a link.
  */
 export default function EventsSection({
   eyebrow,
   headingWhite,
   headingBlue,
   description,
+  footnote,
   items,
 }: Props) {
   const events = (items ?? []).filter((e) => e?.title);
   if (events.length === 0) return null;
 
-  const hasHeading = Boolean(headingWhite || headingBlue);
+  // Empty Studio fields fall back to the design wording
+  const white = headingWhite?.trim();
+  const blue = headingBlue?.trim();
+  const useDefault = !white && !blue;
+  const titleWhite = useDefault ? "Most recent" : white;
+  const titleBlue = useDefault ? "events covered." : blue;
 
   return (
     <section
-      {...(hasHeading
-        ? { "aria-labelledby": "events-heading" }
-        : { "aria-label": "Recent events" })}
+      aria-labelledby="events-heading"
       className="bg-[#010F2E] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1280px] px-8 lg:px-15">
+      <div className="mx-auto max-w-[1280] px-6 lg:px-12">
         {/* Heading row */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div>
-            {eyebrow && (
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-cyan">
-                {eyebrow}
-              </p>
-            )}
-            {hasHeading && (
-              <h2
-                id="events-heading"
-                className={`${manrope.className} mt-4 max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight text-white lg:text-[3.25rem]`}
-              >
-                {headingWhite}
-                {headingWhite && headingBlue && <br />}
-                {headingBlue && (
-                  <span className="text-brand-cyan">{headingBlue}</span>
-                )}
-              </h2>
-            )}
-          </div>
-          {description && (
-            <p className="max-w-sm text-base leading-relaxed text-[#B8C2D4] lg:pb-2">
-              {description}
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-cyan">
+              {eyebrow?.trim() || "In the field. On the pulse."}
             </p>
-          )}
+            <h2
+              id="events-heading"
+              className={`${manrope.className} mt-4 max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white lg:text-[3.25rem]`}
+            >
+              {titleWhite}
+              {titleWhite && titleBlue && <br />}
+              {titleBlue && (
+                <span className="text-brand-cyan">{titleBlue}</span>
+              )}
+            </h2>
+          </div>
+          <p className="text-base leading-relaxed text-[#B8C2D4] lg:max-w-[420px] lg:pb-2">
+            {description?.trim() ||
+              "A look at the latest events we’ve helped protect — and what’s coming next."}
+          </p>
         </div>
 
         {/* Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {events.map((event) => {
-            const upNext = event.status === "upnext";
-            const pill =
-              event.statusLabel?.trim() ||
-              (upNext ? "Up next" : "Recently covered");
+            // The badge is free text, so the highlight follows its wording
+            const badge = event.statusBadge?.trim();
+            const upNext = /up\s*next|upcoming/i.test(badge ?? "");
             const footer =
-              event.coverageLabel?.trim() ||
+              event.footerLabel?.trim() ||
               (upNext ? "Upcoming Coverage" : "Event Coverage");
-            const date = formatDate(event.date);
+            const date = formatDate(event.eventDate);
 
             return (
               <article
-                key={event._key}
-                className={`flex flex-col overflow-hidden rounded-3xl border ${
+                key={event._id}
+                className={`flex flex-col overflow-hidden rounded-2xl border ${
                   upNext
                     ? "border-brand-cyan/50 bg-[#10294F]"
                     : "border-white/10 bg-[#0B1D45]"
@@ -150,20 +147,22 @@ export default function EventsSection({
                     aria-hidden
                     className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/80 to-transparent"
                   />
-                  <span
-                    className={`absolute left-4 top-4 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0C225E] ${
-                      upNext ? "bg-brand-cyan" : "bg-white"
-                    }`}
-                  >
+                  {badge && (
                     <span
-                      aria-hidden
-                      className="h-2 w-2 rounded-full bg-[#0C225E]"
-                    />
-                    {pill}
-                  </span>
-                  {event.category && (
+                      className={`absolute left-4 top-4 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0C225E] ${
+                        upNext ? "bg-brand-cyan" : "bg-white"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className="h-2 w-2 rounded-full bg-[#0C225E]"
+                      />
+                      {badge}
+                    </span>
+                  )}
+                  {event.categoryTag && (
                     <span className="absolute bottom-4 left-5 text-xs font-semibold uppercase tracking-[0.25em] text-white">
-                      {event.category}
+                      {event.categoryTag}
                     </span>
                   )}
                 </div>
@@ -173,7 +172,9 @@ export default function EventsSection({
                   {date && (
                     <p className="flex items-center gap-3 text-[15px] text-[#C3CDE0]">
                       <CalendarIcon />
-                      <time dateTime={event.date ?? undefined}>{date}</time>
+                      <time dateTime={event.eventDate ?? undefined}>
+                        {date}
+                      </time>
                     </p>
                   )}
                   <h3
@@ -181,9 +182,9 @@ export default function EventsSection({
                   >
                     {event.title}
                   </h3>
-                  {event.description && (
+                  {event.excerpt && (
                     <p className="mt-4 text-[15px] leading-relaxed text-[#B3BDD0]">
-                      {event.description}
+                      {event.excerpt}
                     </p>
                   )}
                   <div className="mt-auto pt-8">
@@ -197,6 +198,10 @@ export default function EventsSection({
             );
           })}
         </div>
+
+        {footnote?.trim() && (
+          <p className="mt-6 text-sm text-[#B8C2D4]">{footnote}</p>
+        )}
       </div>
     </section>
   );

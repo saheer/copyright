@@ -35,11 +35,17 @@ export default function Hero({
   // Video only when it is selected AND a file exists; otherwise fall back to the image.
   const videoSrc = heroMediaType === "video" ? heroVideo : null;
   // Shown while the video loads, and instead of it for reduced-motion visitors.
-  const stillImage = videoSrc ? heroVideoPoster || heroBackground : heroBackground;
+  const stillImage = videoSrc
+    ? heroVideoPoster || heroBackground
+    : heroBackground;
 
   // Dev-only hint: "Video" is selected in Studio but no video URL reached the page
   // (nothing uploaded, or the query is not returning it). The image is shown instead.
-  if (heroMediaType === "video" && !heroVideo && process.env.NODE_ENV !== "production") {
+  if (
+    heroMediaType === "video" &&
+    !heroVideo &&
+    process.env.NODE_ENV !== "production"
+  ) {
     console.warn(
       "[Hero] Background type is 'video' but no video URL was returned from Sanity; showing the image instead.",
     );
@@ -91,7 +97,7 @@ export default function Hero({
 
         <div
           style={{ animationDelay: "200ms" }}
-          className="w-full max-w-[540px] animate-fade-up motion-reduce:animate-none mt-10 max-w-3xl space-y-4 text-lg leading-relaxed lg:text-xl lg:leading-[1.6]"
+          className="w-full max-w-[540px] animate-fade-up motion-reduce:animate-none mt-10 max-w-3xl space-y-4 text-lg leading-relaxed lg:text-base lg:leading-[1.6]"
         >
           {(heroDescription ?? []).map((p, i) => (
             <p key={i} className={i === 0 ? "text-white/90" : "text-white/60"}>
@@ -104,7 +110,7 @@ export default function Hero({
           <Link
             href={heroButtonLink || "/about-us"}
             style={{ animationDelay: "400ms" }}
-            className="animate-fade-up motion-reduce:animate-none relative isolate mt-12 inline-flex items-center overflow-hidden rounded-full border border-white/70 px-9 py-4 text-base font-semibold text-white transition-[border-color] duration-300 ease-out before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-brand-blue before:transition-transform before:duration-300 before:ease-out hover:border-transparent hover:before:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+            className="animate-fade-up motion-reduce:animate-none relative isolate mt-12 inline-flex items-center overflow-hidden rounded-full border border-white/70 px-9 py-4 text-sm font-semibold text-white transition-[border-color] duration-300 ease-out before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-brand-blue before:transition-transform before:duration-300 before:ease-out hover:border-transparent hover:before:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
           >
             {buttonLabel} →
           </Link>

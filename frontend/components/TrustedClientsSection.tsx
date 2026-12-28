@@ -31,7 +31,7 @@ export default function TrustedClientsSection({
       aria-labelledby="clients-heading"
       className="scroll-mt-24 pb-16 pt-16 lg:pb-24 lg:pt-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.48fr)_minmax(0,1fr)] lg:items-end">
           <h2
             id="clients-heading"
@@ -55,7 +55,7 @@ export default function TrustedClientsSection({
                   src={c.logo as string}
                   alt={name}
                   fill
-                  sizes="(min-width: 1024px) 20vw, 45vw"
+                  sizes="(min-width: 1024px) 25vw, 50vw"
                   className="object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
                 />
               </span>

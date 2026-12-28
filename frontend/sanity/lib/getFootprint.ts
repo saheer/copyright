@@ -7,7 +7,7 @@ import {footprintHomeQuery, footprintPageQuery} from './queries'
 // tag, and even without a webhook the "minutes" profile revalidates the data about a
 // minute after a visit.
 
-// Home page section: its own heading/subtitle + the 3 newest posts
+// Home page section: the follow button + the 3 newest posts
 export async function getFootprintHome() {
   'use cache'
   cacheLife('minutes')

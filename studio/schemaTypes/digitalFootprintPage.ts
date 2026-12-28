@@ -4,8 +4,8 @@ import {heroMediaFields} from './heroMedia'
 // The ONE place to manage "Digital Footprint" for the whole site (singleton: fixed ID,
 // no create/delete, see sanity.config.ts). It feeds two places:
 //   - the /digital-footprint page: hero + all LinkedIn posts, newest first
-//   - the Home page section "Our Digital Footprint": its own heading/subtitle + the
-//     3 newest posts from the same list
+//   - the Home page section "Our Digital Footprint": the 3 newest posts from the same
+//     list and the follow button (its heading/subtitle are edited in "Home Page")
 
 export default defineType({
   name: 'digitalFootprintPage',
@@ -14,7 +14,6 @@ export default defineType({
   groups: [
     {name: 'hero', title: 'Page hero', default: true},
     {name: 'section', title: 'Page: posts section'},
-    {name: 'home', title: 'Home page section'},
     {name: 'posts', title: 'LinkedIn posts'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -61,23 +60,6 @@ export default defineType({
       type: 'string',
       group: 'section',
       initialValue: 'Follow Copyright Integrity for the latest updates on IP protection and digital rights.',
-    }),
-
-    // ---------- Home page: "Our Digital Footprint" section ----------
-    defineField({
-      name: 'homeHeading',
-      title: 'Home page: section heading',
-      type: 'string',
-      group: 'home',
-      description: 'The posts shown there are the 3 newest from the “LinkedIn posts” tab.',
-      initialValue: 'Our Digital Footprint',
-    }),
-    defineField({
-      name: 'homeSubtitle',
-      title: 'Home page: section subtitle',
-      type: 'string',
-      group: 'home',
-      initialValue: 'Follow Copyright Integrity and Make an impression',
     }),
 
     // ---------- LinkedIn posts (shared by the page and the Home page) ----------

@@ -3,11 +3,18 @@ import { manrope } from "@/app/fonts";
 import { DigestCard, type DigestPost } from "@/components/DigestCard";
 
 type Props = {
+  // Edited in Studio: Home Page → Digital Digest
+  heading?: string | null;
+  subtitle?: string | null;
   // Already the 3 newest posts (see digestHomeQuery in queries.ts)
   posts?: DigestPost[] | null;
 };
 
-export default function DigitalDigestSection({ posts }: Props) {
+export default function DigitalDigestSection({
+  heading,
+  subtitle,
+  posts,
+}: Props) {
   const cards = (posts ?? []).filter((p) => p?.slug && p?.title);
   if (cards.length === 0) return null;
 
@@ -24,11 +31,11 @@ export default function DigitalDigestSection({ posts }: Props) {
               id="digital-digest-heading"
               className={`${manrope.className} max-w-[560px] text-4xl font-bold leading-[1.05] tracking-[-0.01em] text-[#081F5C] lg:text-[3.3rem]`}
             >
-              Your Weekly Digital Digest.
+              {heading?.trim() || "Your Weekly Digital Digest."}
             </h2>
             <p className="mt-4 max-w-[560px] text-[15px] leading-[1.7] text-[#2A4879]">
-              For the latest insights on IP protection, digital piracy, brand
-              protection as they emerge from the digital matrix.
+              {subtitle?.trim() ||
+                "For the latest insights on IP protection, digital piracy, brand protection as they emerge from the digital matrix."}
             </p>
           </div>
 

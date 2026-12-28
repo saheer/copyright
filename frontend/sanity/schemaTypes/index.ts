@@ -12,6 +12,7 @@ import jobLocation from "./jobLocation";
 import jobOpening from "./jobOpening";
 import ourTechnology from "./ourTechnology";
 import post from "./post";
+import recentEvent from "./recentEvent";
 import service from "./service";
 import seoFields from "./seoFields";
 import servicesPage from "./servicesPage";
@@ -32,6 +33,7 @@ export const schemaTypes = [
   jobOpening,
   ourTechnology,
   post,
+  recentEvent,
   service,
   servicesPage,
 ];

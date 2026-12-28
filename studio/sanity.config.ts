@@ -83,6 +83,7 @@ export default defineConfig({
               .id('digestPage')
               .child(S.document().schemaType('digestPage').documentId('digestPage')),
             S.documentTypeListItem('post').title('Digital Digest posts'),
+            S.documentTypeListItem('recentEvent').title('Recent Events'),
           ]),
     }),
     visionTool(),

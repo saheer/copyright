@@ -61,6 +61,8 @@ export default async function HomePage() {
     services,
     events,
     testimonials,
+    footprintSection,
+    digestSection,
     ...hero
   } = home;
 
@@ -91,10 +93,18 @@ export default async function HomePage() {
           <TestimonialsSection {...testimonials} />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <DigitalFootprintSection {...footprint} />
+          <DigitalFootprintSection
+            {...footprint}
+            heading={footprintSection?.heading}
+            subtitle={footprintSection?.subtitle}
+          />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <DigitalDigestSection posts={digest} />
+          <DigitalDigestSection
+            posts={digest}
+            heading={digestSection?.heading}
+            subtitle={digestSection?.subtitle}
+          />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
           <NewsletterSection {...(newsletter ?? {})} />

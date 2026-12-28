@@ -38,10 +38,10 @@ export default function DigitalFootprintSection({
               id="digital-footprint-heading"
               className={`${manrope.className} text-4xl font-bold leading-[1.1] tracking-tight text-[#002060] lg:text-[3.3rem]`}
             >
-              {heading || "Our Digital Footprint"}
+              {heading?.trim() || "Our Digital Footprint"}
             </h2>
             <p className="mt-3 text-[15px] text-[#667085]">
-              {subtitle || "Follow Copyright Integrity and Make an impression"}
+              {subtitle?.trim() || "Follow Copyright Integrity and Make an impression"}
             </p>
           </div>
 
