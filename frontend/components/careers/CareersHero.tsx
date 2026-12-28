@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { manrope } from "@/app/fonts";
+import HeroMedia, { type HeroVideoFields } from "@/components/HeroMedia";
 import type { Hotspot } from "@/lib/careers";
 
 type Props = {
+  video?: HeroVideoFields | null;
   eyebrow: string;
   headingWhite: string;
   headingBlue: string;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export default function CareersHero({
+  video,
   eyebrow,
   headingWhite,
   headingBlue,
@@ -21,29 +23,21 @@ export default function CareersHero({
   imageAlt,
   hotspot,
 }: Props) {
-  const objectPosition = hotspot
-    ? `${hotspot.x * 100}% ${hotspot.y * 100}%`
-    : undefined;
-
   return (
-    <section className="relative isolate overflow-hidden bg-[#031236]">
-      {image ? (
-        <>
-          <Image
-            src={image}
-            alt={imageAlt || ""}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            style={{ objectPosition }}
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#031236]/95 via-[#051A47]/90 to-[#0A2A66]/80" />
-        </>
+    <section className="hero-height relative isolate flex items-center overflow-hidden bg-[#031236]">
+      {image || video?.heroVideo ? (
+        <HeroMedia
+          source={video}
+          image={image}
+          imageAlt={imageAlt}
+          hotspot={hotspot}
+          overlay={
+            <div className="absolute inset-0 bg-gradient-to-r from-[#031236]/95 via-[#051A47]/90 to-[#0A2A66]/80" />
+          }
+        />
       ) : (
         <>
-          {/* Default look (no image uploaded): deep navy gradient, faint grid and rings */}
+          {/* Default look (no image or video uploaded): deep navy gradient, faint grid and rings */}
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(135deg,#020B24_0%,#051A47_50%,#0A2A66_100%)]"
@@ -65,14 +59,14 @@ export default function CareersHero({
         </>
       )}
 
-      <div className="relative z-10 mx-auto max-w-[1338px] px-6 pb-16 pt-36 lg:px-12 lg:pb-20 lg:pt-[8.9rem]">
+      <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-16 pt-36 lg:px-12 lg:pb-20 lg:pt-[8.9rem]">
         <p className="animate-fade-up text-[11px] font-semibold uppercase tracking-[0.28em] text-[#38A9EA] motion-reduce:animate-none">
           {eyebrow}
         </p>
 
         <h1
           style={{ animationDelay: "100ms" }}
-          className={`${manrope.className} mt-8 animate-fade-up text-5xl font-bold leading-[1.05] tracking-[-0.015em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.5rem]`}
+          className={`${manrope.className} mt-8 animate-fade-up text-5xl font-extrabold leading-[1.05] tracking-[-0.015em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.5rem]`}
         >
           <span className="block">{headingWhite}</span>
           <span className="block text-[#38A9EA]">{headingBlue}</span>

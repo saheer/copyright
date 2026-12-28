@@ -15,6 +15,7 @@ const singletons = [
   'servicesPage',
   'ourTechnology',
   'digestPage',
+  'faqPage',
 ]
 
 export default defineConfig({
@@ -65,6 +66,11 @@ export default defineConfig({
               .id('careersPage')
               .child(S.document().schemaType('careersPage').documentId('careersPage')),
             S.documentTypeListItem('jobOpening').title('Job openings (Careers)'),
+            S.documentTypeListItem('jobLocation').title('Job Locations'),
+            S.listItem()
+              .title('Copyright & Account Suspension FAQs')
+              .id('faqPage')
+              .child(S.document().schemaType('faqPage').documentId('faqPage')),
             S.divider(),
             S.listItem()
               .title('Footer (all pages)')

@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { manrope } from "@/app/fonts";
+import HeroMedia, { type HeroVideoFields } from "@/components/HeroMedia";
 
 type Props = {
+  video?: HeroVideoFields | null;
   headingWhite?: string | null;
   headingBlue?: string | null;
   description?: string | null;
@@ -14,6 +15,7 @@ type Props = {
 };
 
 export default function AboutHero({
+  video,
   headingWhite,
   headingBlue,
   description,
@@ -25,30 +27,21 @@ export default function AboutHero({
 }: Props) {
   // Strip any trailing arrow typed in the CMS so only one "→" ever shows
   const label = buttonText?.replace(/\s*[→➔➜]+\s*$/u, "").trim();
-  const objectPosition = hotspot
-    ? `${hotspot.x * 100}% ${hotspot.y * 100}%`
-    : undefined;
-
   return (
-    <section className="relative isolate flex min-h-[600px] items-center overflow-hidden bg-[#0C225E] lg:min-h-[700px]">
-      {image && (
-        <Image
-          src={image}
-          alt={imageAlt || ""}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="100vw"
-          style={{ objectPosition }}
-          className="object-cover"
-        />
-      )}
-      {/* deep blue tint, as in the design */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A2164]/95 via-[#0A2164]/85 to-[#0A2164]/60" />
+    <section className="hero-height relative isolate flex items-center overflow-hidden bg-[#0C225E]">
+      <HeroMedia
+        source={video}
+        image={image}
+        imageAlt={imageAlt}
+        hotspot={hotspot}
+        overlay={
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A2164]/95 via-[#0A2164]/85 to-[#0A2164]/60" />
+        }
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-24 pt-40 lg:px-12">
         <h1
-          className={`${manrope.className} animate-fade-up text-5xl font-bold leading-[1.1] tracking-[-0.01em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.25rem]`}
+          className={`${manrope.className} animate-fade-up text-5xl font-extrabold leading-[1.1] tracking-[-0.01em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.25rem]`}
         >
           {/* the white part wraps like the design ("Intelligence That / Protects") */}
           <span className="block max-w-[10.5em]">{headingWhite}</span>

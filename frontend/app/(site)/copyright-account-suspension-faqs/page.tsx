@@ -46,6 +46,7 @@ export default async function CopyrightAccountSuspensionFaqsPage() {
       <Header />
       <main>
         <FaqHero
+          video={data}
           title={title}
           subtitle={data?.heroSubtitle}
           image={data?.heroImage}

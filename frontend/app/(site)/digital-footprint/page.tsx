@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Header from "@/components/Header";
 import FadeInWhenVisible from "@/components/FadeInWhenVisible";
 import { manrope } from "@/app/fonts";
+import HeroMedia from "@/components/HeroMedia";
 import {
   LinkedInFollowButton,
   LinkedInPostCard,
@@ -41,23 +41,19 @@ export default async function DigitalFootprintPage() {
       <Header />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-[#0C225E]">
-          {data.heroImage && (
-            <Image
-              src={data.heroImage}
-              alt={data.heroImageAlt || ""}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          )}
-          {/* navy tint keeps the white text readable on any photo */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B215C]/95 via-[#0E2662]/90 to-[#0E2662]/80" />
+        <section className="min-h-[500px] lg:min-h-[560px] relative isolate flex items-center overflow-hidden bg-[#0C225E]">
+          <HeroMedia
+            source={data}
+            image={data.heroImage}
+            imageAlt={data.heroImageAlt}
+            overlay={
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B215C]/95 via-[#0E2662]/90 to-[#0E2662]/80" />
+            }
+          />
 
-          <div className="relative z-10 mx-auto max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
             <h1
-              className={`${manrope.className} text-5xl font-bold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
+              className={`${manrope.className} text-5xl font-extrabold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
             >
               {data.title || "Our Digital Footprint."}
             </h1>

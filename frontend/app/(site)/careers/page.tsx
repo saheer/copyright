@@ -50,6 +50,7 @@ export default async function CareersPage() {
       <Header />
       <main>
         <CareersHero
+          video={data}
           eyebrow={data.heroEyebrow || D.heroEyebrow}
           headingWhite={data.heroHeadingWhite || D.heroHeadingWhite}
           headingBlue={data.heroHeadingBlue || D.heroHeadingBlue}

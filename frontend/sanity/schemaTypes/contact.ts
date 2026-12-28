@@ -1,7 +1,9 @@
 import {defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // Singleton: feeds BOTH the "Have an Enquiry?" section on the Home page and the
 // /contact-us page (hero + contact details).
+
 export default defineType({
   name: 'contact',
   title: 'Contact Us',
@@ -22,6 +24,7 @@ export default defineType({
       initialValue:
         'Would you like to learn more about our services or report an infringement? Please fill in the appropriate form and we will get back to you shortly.',
     }),
+    ...heroMediaFields({imageField: 'heroImage'}),
     defineField({
       name: 'heroImage',
       title: 'Contact page hero background image',

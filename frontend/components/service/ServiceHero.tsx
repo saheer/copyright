@@ -1,7 +1,6 @@
 import { Fragment } from "react";
-import Image from "next/image";
+import HeroMedia from "@/components/HeroMedia";
 import {
-  hotspotStyle,
   type Hotspot,
   type ServiceHeroMedia,
   type ServiceHeroText,
@@ -18,7 +17,7 @@ type Props = {
 } & ServiceHeroText &
   ServiceHeroMedia;
 
-// Full-screen media banner. The header floats on top of it; at the bottom a thin rule,
+// Media banner at the standard hero height. The header floats on top of it; at the bottom a thin rule,
 // the service's short name in large capitals and the caption beside it.
 export default function ServiceHero({
   title,
@@ -55,42 +54,21 @@ export default function ServiceHero({
   // text-balance below, a long title splits into two even lines like the design.
   const nameParts = name.split(/(?=\/)/);
 
-  // Video only when it is selected AND a file exists; otherwise the image is used as before.
-  const videoSrc = mediaType === "video" ? video : null;
-  // Shown while the video loads, and instead of it for reduced-motion visitors.
-  const stillSrc = videoSrc && poster ? poster : image;
-  const stillHotspot = videoSrc && poster ? posterHotspot : hotspot;
-
   return (
-    <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#031236] lg:min-h-[100svh]">
-      {stillSrc && (
-        <Image
-          src={stillSrc}
-          alt={videoSrc ? "" : imageAlt || ""}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="100vw"
-          style={hotspotStyle(stillHotspot)}
-          className="object-cover"
-        />
-      )}
-      {videoSrc && (
-        <video
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-          style={hotspotStyle(stillHotspot)}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={stillSrc || undefined}
-          disablePictureInPicture
-          aria-hidden="true"
-        >
-          <source src={videoSrc} type={videoMime || "video/mp4"} />
-        </video>
-      )}
+    <section className="hero-height relative isolate flex items-end overflow-hidden bg-[#031236]">
+      {/* without a "Video" choice a service hero stays an image */}
+      <HeroMedia
+        source={{
+          heroMediaType: mediaType ?? "image",
+          heroVideo: video,
+          heroVideoMime: videoMime,
+          heroPoster: poster,
+          heroPosterHotspot: posterHotspot,
+        }}
+        image={image}
+        imageAlt={imageAlt}
+        hotspot={hotspot}
+      />
       {/* navy tint over the media */}
       <div className="absolute inset-0 bg-[#041640]/45" />
       {/* darker at the bottom for the caption, and at the top so the header stays readable */}

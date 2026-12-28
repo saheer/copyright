@@ -1,7 +1,9 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {DEFAULT_FAQ_HERO_TITLE, DEFAULT_FAQS} from '../faqDefaults'
+import {heroMediaFields} from './heroMedia'
 
 // Singleton: the /copyright-account-suspension-faqs page.
+
 export default defineType({
   name: 'faqPage',
   title: 'Copyright & Account Suspension FAQs',
@@ -28,6 +30,7 @@ export default defineType({
       rows: 3,
       group: 'hero',
     }),
+    ...heroMediaFields({group: 'hero', imageField: 'heroImage'}),
     defineField({
       name: 'heroImage',
       title: 'Background image (optional)',

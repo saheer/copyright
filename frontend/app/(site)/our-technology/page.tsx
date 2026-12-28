@@ -40,6 +40,7 @@ export default async function OurTechnologyPage() {
       <Header />
       <main>
         <TechnologyHero
+          video={page}
           eyebrow={page.heroEyebrow}
           headingWhite={page.heroHeadingWhite}
           headingBlue={page.heroHeadingBlue}

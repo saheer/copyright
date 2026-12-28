@@ -1,8 +1,9 @@
 import {cacheLife, cacheTag} from 'next/cache'
 import {client} from './client'
 import {faqPageQuery} from './queries'
+import type {HeroVideoFields} from '@/components/HeroMedia'
 
-export type FaqPageData = {
+export type FaqPageData = (HeroVideoFields & {
   heroTitle?: string | null
   heroSubtitle?: string | null
   heroImage?: string | null
@@ -11,7 +12,7 @@ export type FaqPageData = {
   faqs?:
     | {_key: string; question: string; answer: string; defaultOpen?: boolean | null}[]
     | null
-} | null
+}) | null
 
 // Cached like the other fetchers; busted by the "faqPage" tag
 // (see app/api/revalidate/route.ts). SEO comes from getPageSeo("faqPage").

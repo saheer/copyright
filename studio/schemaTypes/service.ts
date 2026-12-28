@@ -152,6 +152,8 @@ export default defineType({
       title: 'Title',
       type: 'string',
       group: 'card',
+      description:
+        'Short title used in the header menu and as the page heading, e.g. “Live”. The full title for the /services card goes in “Card / Hub title” below.',
       validation: (r) => r.required(),
     }),
     defineField({
@@ -219,6 +221,15 @@ export default defineType({
       'Tall picture (4:5, portrait) for the header dropdown. If empty, the card video poster (when the card is a video) or the Featured image is used.',
     ),
     defineField({
+      name: 'hubTitle',
+      title: 'Card / Hub title',
+      type: 'string',
+      group: 'card',
+      description:
+        'The full title on the /services card, e.g. “Live Stream Anti-Piracy Protection”. Leave empty to use the Title above. The header menu and the service page keep using the short Title.',
+      validation: (r) => r.max(120),
+    }),
+    defineField({
       name: 'shortDescription',
       title: 'Short description',
       type: 'text',
@@ -235,6 +246,33 @@ export default defineType({
       description:
         'The bullet list on the /services card AND the inline feature tags in the hero of the detail page. Drag to reorder.',
       of: [defineArrayMember({type: 'string'})],
+    }),
+
+    defineField({
+      name: 'ctaLabel',
+      title: 'Card button text',
+      type: 'string',
+      group: 'card',
+      placeholder: 'Explore Solution',
+      description:
+        'The link under the bullet list on the /services card. Leave empty for “Explore Solution”. (This is not the banner button further down the page.)',
+      validation: (r) => r.max(40),
+    }),
+    defineField({
+      name: 'ctaHref',
+      title: 'Card button link',
+      type: 'string',
+      group: 'card',
+      placeholder: '/services/…',
+      description:
+        'A page on this site (start with /, e.g. /services/brand-protection or /contact-us) or a full https:// link (opens in a new tab). Leave empty to open this service’s own page.',
+      validation: (r) =>
+        r.custom((value) => {
+          const v = typeof value === 'string' ? value.trim() : ''
+          return !v || /^\/(?!\/)/.test(v) || /^https?:\/\//i.test(v)
+            ? true
+            : 'Start with / for a page on this site (e.g. /contact-us), or use a full https:// link.'
+        }),
     }),
 
     // ---------- 2 · Page hero ----------

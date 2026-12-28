@@ -1,6 +1,8 @@
 import {defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // Singleton "Our Technology" page (one document, ID "ourTechnology").
+
 export default defineType({
   name: 'ourTechnology',
   title: 'Our Technology',
@@ -53,6 +55,7 @@ export default defineType({
       initialValue:
         'CII combines advanced detection technology, structured intelligence and human expertise to identify infringement, verify risk and support effective enforcement.',
     }),
+    ...heroMediaFields({group: 'hero', imageField: 'heroBackground'}),
     defineField({
       name: 'heroBackground',
       title: 'Background image',

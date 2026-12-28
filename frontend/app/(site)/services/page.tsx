@@ -61,23 +61,20 @@ export default async function ServicesPage() {
       <Header />
       <main>
         {/* Hero */}
-        <section className="relative isolate overflow-hidden bg-[#031236]">
-          {/* Always mounted: a video must show even when no hero image was uploaded */}
+        <section className="hero-height relative isolate flex items-center overflow-hidden bg-[#031236]">
           <HeroMedia
-            mediaType={page.heroMediaType}
+            source={page}
             image={page.heroBackground}
             imageAlt={page.heroBackgroundAlt}
             hotspot={page.heroHotspot}
-            video={page.heroVideo}
-            videoMime={page.heroVideoMime}
-            poster={page.heroPoster}
-            posterHotspot={page.heroPosterHotspot}
+            overlay={
+              <div className="absolute inset-0 bg-gradient-to-r from-[#020D2B]/90 via-[#031236]/75 to-[#031236]/50" />
+            }
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020D2B]/90 via-[#031236]/75 to-[#031236]/50" />
 
-          <div className="relative z-10 mx-auto max-w-[1338px] px-6 pb-20 pt-40 lg:px-12 lg:pb-28 lg:pt-[11rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-40 lg:px-12 lg:pb-28 lg:pt-[11rem]">
             <h1
-              className={`${manrope.className} max-w-[860px] animate-fade-up text-5xl font-bold leading-[1.05] tracking-[-0.015em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.5rem]`}
+              className={`${manrope.className} max-w-[860px] animate-fade-up text-5xl font-extrabold leading-[1.05] tracking-[-0.015em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.5rem]`}
             >
               {page.heroTitle ||
                 "Protecting rights across a borderless digital environment."}

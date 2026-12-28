@@ -23,7 +23,7 @@
 }
 
 body {
-  background: var(--foreground);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
@@ -142,5 +142,13 @@ body {
   [data-reveal="hidden"] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Standard height of every page hero except Home (taken from About Us) */
+@utility hero-height {
+  min-height: 600px;
+  @variant lg {
+    min-height: 700px;
   }
 }

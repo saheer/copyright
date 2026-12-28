@@ -4,6 +4,7 @@ import {
   digestFeaturedQuery,
   digestGridQuery,
   digestHomeQuery,
+  digestPageHeroQuery,
   digestPostQuery,
   digestSlugsQuery,
 } from './queries'
@@ -23,6 +24,15 @@ export async function getDigestHome() {
   cacheTag('digitalDigest')
 
   return client.fetch(digestHomeQuery)
+}
+
+// Listing page: hero background
+export async function getDigestPageHero() {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('digitalDigest')
+
+  return client.fetch(digestPageHeroQuery)
 }
 
 // Listing page: the featured post and the total number of posts

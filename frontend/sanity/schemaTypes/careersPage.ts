@@ -1,7 +1,9 @@
 import {defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // Singleton: texts of the /careers page. The job cards themselves come from the
 // separate "Open Position" documents (see jobOpening.ts), not from this document.
+
 export default defineType({
   name: 'careersPage',
   title: 'Careers Page',
@@ -40,6 +42,7 @@ export default defineType({
       rows: 3,
       group: 'hero',
     }),
+    ...heroMediaFields({group: 'hero', imageField: 'heroBackground'}),
     defineField({
       name: 'heroBackground',
       title: 'Hero background image',

@@ -43,6 +43,7 @@ export default async function AboutUsPage() {
       <Header />
       <main>
         <AboutHero
+          video={about}
           headingWhite={about.heroHeadingWhite}
           headingBlue={about.heroHeadingBlue}
           description={about.heroDescription}

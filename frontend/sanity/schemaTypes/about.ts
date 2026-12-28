@@ -1,6 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // Singleton: everything on the /about-us page.
+
 export default defineType({
   name: 'about',
   title: 'About Us',
@@ -40,6 +42,7 @@ export default defineType({
       initialValue:
         'Copyright Integrity International is a leading online rights protection agency with over 17 years of experience. We combine advanced technology, legal expertise, and a global enforcement network to detect, combat, and deter digital piracy — protecting your content and sustaining your revenue.',
     }),
+    ...heroMediaFields({group: 'hero', imageField: 'heroBackground'}),
     defineField({
       name: 'heroBackground',
       title: 'Background image',
@@ -48,7 +51,14 @@ export default defineType({
       options: {hotspot: true},
       description: 'A dark blue tint is added automatically so the text stays readable.',
       fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
-      validation: (r) => r.required(),
+      // Required only while there is no video to fill the banner
+      validation: (r) =>
+        r.custom((value, context) => {
+          const doc = context.document as Record<string, {asset?: unknown} | undefined> | undefined
+          return value?.asset || doc?.heroVideo?.asset || doc?.heroVideoUrl
+            ? true
+            : 'Add a background image or a video.'
+        }),
     }),
     defineField({
       name: 'heroButtonText',

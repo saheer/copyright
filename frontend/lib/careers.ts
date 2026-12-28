@@ -1,3 +1,4 @@
+import type { HeroVideoFields } from "@/components/HeroMedia";
 // Shared by the Careers page components (client + server) and app/api/careers/apply/route.ts.
 // Nothing secret lives here.
 
@@ -6,7 +7,7 @@
 
 export type Hotspot = { x: number; y: number } | null;
 
-export type CareersPageData = {
+export type CareersPageData = HeroVideoFields & {
   heroEyebrow?: string | null;
   heroHeadingWhite?: string | null;
   heroHeadingBlue?: string | null;

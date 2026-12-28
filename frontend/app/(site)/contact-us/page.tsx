@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Header from "@/components/Header";
 import FadeInWhenVisible from "@/components/FadeInWhenVisible";
 import ContactForm from "@/components/ContactForm";
 import ContactInfo from "@/components/ContactInfo";
 import { manrope } from "@/app/fonts";
+import HeroMedia from "@/components/HeroMedia";
 import { getContact } from "@/sanity/lib/getContact";
 import {
   DEFAULT_CONTACT_DESCRIPTION,
@@ -31,34 +31,25 @@ export default async function ContactUsPage() {
   // built-in defaults instead of showing an error page.
   const data = (await getContact()) ?? {};
 
-  const objectPosition = data.heroHotspot
-    ? `${data.heroHotspot.x * 100}% ${data.heroHotspot.y * 100}%`
-    : undefined;
-
   return (
     <>
       <Header />
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-[#0C225E]">
-          {data.heroImage && (
-            <Image
-              src={data.heroImage}
-              alt={data.heroImageAlt || ""}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              style={{ objectPosition }}
-              className="object-cover"
-            />
-          )}
-          {/* navy tint keeps the white text readable on any photo */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B215C]/95 via-[#0E2662]/90 to-[#0E2662]/80" />
+        {/* Hero: deliberately shorter than the shared .hero-height used on other pages */}
+        <section className="min-h-[500px] lg:min-h-[560px] relative isolate flex items-center overflow-hidden bg-[#0C225E]">
+          <HeroMedia
+            source={data}
+            image={data.heroImage}
+            imageAlt={data.heroImageAlt}
+            hotspot={data.heroHotspot}
+            overlay={
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B215C]/95 via-[#0E2662]/90 to-[#0E2662]/80" />
+            }
+          />
 
-          <div className="relative z-10 mx-auto max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
             <h1
-              className={`${manrope.className} text-5xl font-bold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
+              className={`${manrope.className} text-5xl font-extrabold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
             >
               {data.heading || DEFAULT_CONTACT_HEADING}
             </h1>

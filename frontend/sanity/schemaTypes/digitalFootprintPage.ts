@@ -1,10 +1,12 @@
 import {defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // The ONE place to manage "Digital Footprint" for the whole site (singleton: fixed ID,
 // no create/delete, see sanity.config.ts). It feeds two places:
 //   - the /digital-footprint page: hero + all LinkedIn posts, newest first
 //   - the Home page section "Our Digital Footprint": its own heading/subtitle + the
 //     3 newest posts from the same list
+
 export default defineType({
   name: 'digitalFootprintPage',
   title: 'Digital Footprint Page',
@@ -34,6 +36,7 @@ export default defineType({
       initialValue:
         'Tracking our presence and influence across the digital landscape — insights, commentary and thought leadership from Copyright Integrity.',
     }),
+    ...heroMediaFields({group: 'hero', imageField: 'heroImage'}),
     defineField({
       name: 'heroImage',
       title: 'Hero background image',

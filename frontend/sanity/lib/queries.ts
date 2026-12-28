@@ -16,6 +16,15 @@ export const seoFragment = groq`
   }
 `
 
+// Video half of a page hero (the image is selected by each query under its own name)
+const HERO_VIDEO = `
+  heroMediaType,
+  "heroVideo": coalesce(heroVideo.asset->url, heroVideoUrl),
+  "heroVideoMime": heroVideo.asset->mimeType,
+  "heroPoster": heroPosterImage.asset->url,
+  "heroPosterHotspot": heroPosterImage.hotspot{x, y}
+`
+
 // SEO of a one-document page: pageSeoQuery with { type: "about" }, { type: "home" } …
 export const pageSeoQuery = groq`
   *[_type == $type][0]{
@@ -154,6 +163,7 @@ export const footprintPageQuery = groq`
     "intro": heroDescription,
     "heroImage": heroImage.asset->url,
     "heroImageAlt": heroImage.alt,
+    ${HERO_VIDEO},
     "heading": postsHeading,
     "subtitle": postsSubtitle,
     buttonText,
@@ -214,11 +224,24 @@ export const digestGridQuery = groq`
   *[${POST_FILTER} && _id != $featuredId] | ${POST_NEWEST_FIRST}[$from...$to]{${POST_CARD}}
 `
 
+// Hero banner of the listing page
+export const digestPageHeroQuery = groq`
+  *[_type == "digestPage"][0]{
+    heroTitle,
+    heroSubtitle,
+    "heroImage": heroImage.asset->url,
+    "heroImageAlt": heroImage.alt,
+    "heroHotspot": heroImage.hotspot{x, y},
+    ${HERO_VIDEO}
+  }
+`
+
 // Detail page: one post by slug (body images carry their URL and size for next/image)
 export const digestPostQuery = groq`
   *[_type == "post" && slug.current == $slug][0]{
     ${POST_CARD},
     ${seoFragment},
+    ${HERO_VIDEO},
     "body": body[]{
       ...,
       _type == "image" => {
@@ -252,6 +275,7 @@ export const contactQuery = groq`
     "heroImage": heroImage.asset->url,
     "heroImageAlt": heroImage.alt,
     "heroHotspot": heroImage.hotspot{x, y},
+    ${HERO_VIDEO},
     generalEmail,
     reportEmail
   }
@@ -284,6 +308,7 @@ export const aboutQuery = groq`
     heroDescription,
     heroButtonText,
     heroButtonLink,
+    ${HERO_VIDEO},
     "heroBackground": heroBackground.asset->url,
     "heroBackgroundAlt": heroBackground.alt,
     "heroHotspot": heroBackground.hotspot{x, y},
@@ -313,6 +338,7 @@ export const ourTechnologyQuery = groq`
     heroHeadingWhite,
     heroHeadingBlue,
     heroDescription,
+    ${HERO_VIDEO},
     "heroBackground": heroBackground.asset->url,
     "heroBackgroundAlt": heroBackground.alt,
     "heroHotspot": heroBackground.hotspot{x, y},
@@ -500,6 +526,7 @@ export const careersPageQuery = groq`
     heroHeadingWhite,
     heroHeadingBlue,
     heroDescription,
+    ${HERO_VIDEO},
     "heroBackground": heroBackground.asset->url,
     "heroBackgroundAlt": heroBackground.alt,
     "heroHotspot": heroBackground.hotspot{x, y},
@@ -544,6 +571,7 @@ export const faqPageQuery = groq`
   *[_type == "faqPage"][0]{
     heroTitle,
     heroSubtitle,
+    ${HERO_VIDEO},
     "heroImage": heroImage.asset->url,
     "heroImageAlt": heroImage.alt,
     "heroHotspot": heroImage.hotspot{x, y},

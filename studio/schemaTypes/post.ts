@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {heroMediaFields} from './heroMedia'
 
 // Add or rename categories here: they appear as a dropdown in the Studio and as the
 // tag on every card / breadcrumb on the website.
@@ -136,6 +137,8 @@ export default defineType({
         }),
       ],
     }),
+    // Optional hero video for the article page; the Main image is the picture otherwise
+    ...heroMediaFields({imageField: 'mainImage', defaultType: 'image'}),
     defineField({name: 'seo', title: 'SEO', type: 'seoFields'}),
   ],
   orderings: [
