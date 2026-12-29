@@ -25,7 +25,7 @@ export default function ServiceCoverGrid({
       aria-labelledby="service-cover-heading"
       className="bg-[#F5F7FB] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
           <h2
             id="service-cover-heading"

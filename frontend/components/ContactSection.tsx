@@ -25,7 +25,7 @@ export default function ContactSection({
       aria-labelledby="contact-heading"
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1338px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:px-12">
+      <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:px-12">
         {/* Left: heading, description, emails */}
         <div className="lg:max-w-[485px]">
           <h2

@@ -33,7 +33,7 @@ export default function WhyChooseSection({
       aria-labelledby="why-choose-heading"
       className="bg-[linear-gradient(135deg,#02123A_0%,#0A1A3A_55%,#041433_100%)] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <h2
           id="why-choose-heading"
           className={`${manrope.className} max-w-[600px] text-3xl font-bold leading-[1.1] tracking-tight text-white lg:text-[2.75rem]`}

@@ -37,7 +37,7 @@ export default function TechnologyHero({
         }
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-40 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-20 pt-40 lg:px-12">
         {eyebrow && (
           <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.25em] text-brand-cyan motion-reduce:animate-none">
             {eyebrow}

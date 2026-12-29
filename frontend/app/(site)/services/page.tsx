@@ -72,7 +72,7 @@ export default async function ServicesPage() {
             }
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-40 lg:px-12 lg:pb-28 lg:pt-[11rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-20 pt-40 lg:px-12 lg:pb-28 lg:pt-[11rem]">
             <h1
               className={`${manrope.className} max-w-[860px] animate-fade-up text-5xl font-extrabold leading-[1.05] tracking-[-0.015em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.5rem]`}
             >
@@ -92,7 +92,7 @@ export default async function ServicesPage() {
         {/* Intro + the four services */}
         <FadeInWhenVisible>
           <section className="bg-white py-16 lg:py-24">
-            <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+            <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
               <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
                 <h2
                   className={`${manrope.className} max-w-[640px] text-4xl font-bold leading-[1.1] tracking-tight text-[#002060] lg:text-[3rem]`}

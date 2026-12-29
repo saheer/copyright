@@ -39,7 +39,7 @@ export default function AboutHero({
         }
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-24 pt-40 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-24 pt-40 lg:px-12">
         <h1
           className={`${manrope.className} animate-fade-up text-5xl font-extrabold leading-[1.1] tracking-[-0.01em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[4.25rem]`}
         >

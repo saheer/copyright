@@ -22,7 +22,7 @@ export default function FaqAccordion({
       aria-labelledby="service-faq-heading"
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <div className="mx-auto max-w-[920px]">
           <h2
             id="service-faq-heading"

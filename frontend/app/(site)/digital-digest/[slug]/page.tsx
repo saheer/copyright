@@ -64,7 +64,7 @@ export default async function DigestPostPage({ params }: Props) {
             }
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-16 pt-36 lg:px-12 lg:pb-[4.5rem] lg:pt-[10.25rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-16 pt-36 lg:px-12 lg:pb-[4.5rem] lg:pt-[10.25rem]">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-white/60"

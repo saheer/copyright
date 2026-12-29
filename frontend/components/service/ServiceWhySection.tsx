@@ -24,7 +24,7 @@ export default function ServiceWhySection({
       aria-labelledby="service-why-heading"
       className="bg-[#F5F7FB] py-16 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1338px] items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-12">
+      <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-12">
         <div>
           <h2
             id="service-why-heading"

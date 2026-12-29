@@ -47,7 +47,7 @@ export default async function ContactUsPage() {
             }
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
             <h1
               className={`${manrope.className} text-5xl font-extrabold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
             >
@@ -65,7 +65,7 @@ export default async function ContactUsPage() {
             aria-label="Send an enquiry"
             className="bg-white py-16 lg:py-28"
           >
-            <div className="mx-auto grid max-w-[1338px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:px-12">
+            <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:px-12">
               <div className="lg:pt-12">
                 <ContactInfo
                   generalEmail={data.generalEmail}

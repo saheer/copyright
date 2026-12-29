@@ -22,7 +22,7 @@ export default function JourneySection({ heading, items }: Props) {
       aria-labelledby="journey-heading"
       className="scroll-mt-24 bg-white pb-16 lg:pb-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <h2
           id="journey-heading"
           className={`${manrope.className} text-4xl font-bold leading-[1.1] tracking-tight text-[#002060] lg:text-[3rem]`}

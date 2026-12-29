@@ -71,7 +71,7 @@ export default function NewsletterSection({
         className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(3,10,38,0.55),rgba(3,10,38,0.78))]"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-[1338px] flex-col items-center px-6 py-16 text-center lg:px-12">
+      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col items-center px-6 py-16 text-center lg:px-12">
         <h2
           id="newsletter-heading"
           className={`${manrope.className} text-3xl font-bold leading-[1.1] tracking-[-0.01em] text-white sm:text-4xl lg:text-[2.6rem]`}

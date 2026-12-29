@@ -26,7 +26,7 @@ export default function ApplicationSection({
       aria-labelledby="apply-heading"
       className="scroll-mt-24 bg-[#F3F6FB] py-16 lg:py-[6.25rem]"
     >
-      <div className="mx-auto grid max-w-[1338px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:px-12">
+      <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:px-12">
         <div className="lg:pt-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#38A9EA]">
             {eyebrow}

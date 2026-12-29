@@ -23,7 +23,7 @@ export default function DigitalDigestSection({
       aria-labelledby="digital-digest-heading"
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         {/* Header: title + subtitle, "View all" button on the right */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

@@ -145,7 +145,7 @@ export default async function Footer() {
 
   return (
     <footer className="mt-auto bg-[#031236] text-white">
-      <div className="mx-auto max-w-[1338px] px-6 pb-10 pt-14 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 pb-10 pt-14 lg:px-12">
         {/* Without support links the Services column takes over their space */}
         <div
           className={`grid gap-12 sm:grid-cols-2 lg:gap-0 ${

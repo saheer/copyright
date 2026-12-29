@@ -30,7 +30,7 @@ export default function DigitalFootprintSection({
       aria-labelledby="digital-footprint-heading"
       className="bg-[#F6F7FB] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         {/* Header: title + subtitle, LinkedIn button on the right */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -41,7 +41,8 @@ export default function DigitalFootprintSection({
               {heading?.trim() || "Our Digital Footprint"}
             </h2>
             <p className="mt-3 text-[15px] text-[#667085]">
-              {subtitle?.trim() || "Follow Copyright Integrity and Make an impression"}
+              {subtitle?.trim() ||
+                "Follow Copyright Integrity and Make an impression"}
             </p>
           </div>
 

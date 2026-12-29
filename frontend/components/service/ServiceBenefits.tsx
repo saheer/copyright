@@ -35,7 +35,7 @@ export default function ServiceBenefits({
       aria-labelledby="service-benefits-heading"
       className="bg-[linear-gradient(180deg,#061A4D_0%,#030F33_100%)] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <h2
           id="service-benefits-heading"
           className={`${manrope.className} max-w-[640px] text-3xl font-bold leading-[1.15] tracking-tight text-white lg:text-[2.25rem]`}

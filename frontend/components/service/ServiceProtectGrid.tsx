@@ -24,7 +24,7 @@ export default function ServiceProtectGrid({
       aria-labelledby="service-protect-heading"
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <h2
           id="service-protect-heading"
           className={`${manrope.className} text-3xl font-bold leading-[1.1] tracking-tight text-[#002060] lg:text-[2.5rem]`}

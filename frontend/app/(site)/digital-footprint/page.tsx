@@ -51,7 +51,7 @@ export default async function DigitalFootprintPage() {
             }
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-20 pt-36 lg:px-12 lg:pb-[7.2rem] lg:pt-[7.625rem]">
             <h1
               className={`${manrope.className} text-5xl font-extrabold leading-[1.05] tracking-[-0.008em] text-white lg:text-[4rem]`}
             >
@@ -70,7 +70,7 @@ export default async function DigitalFootprintPage() {
             aria-labelledby="latest-posts-heading"
             className="bg-white py-16 lg:py-20"
           >
-            <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+            <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h2

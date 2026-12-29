@@ -59,7 +59,7 @@ export default function CareersHero({
         </>
       )}
 
-      <div className="relative z-10 mx-auto w-full max-w-[1338px] px-6 pb-16 pt-36 lg:px-12 lg:pb-20 lg:pt-[8.9rem]">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-16 pt-36 lg:px-12 lg:pb-20 lg:pt-[8.9rem]">
         <p className="animate-fade-up text-[11px] font-semibold uppercase tracking-[0.28em] text-[#38A9EA] motion-reduce:animate-none">
           {eyebrow}
         </p>

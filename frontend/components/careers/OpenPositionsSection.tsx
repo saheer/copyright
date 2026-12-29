@@ -25,7 +25,7 @@ export default function OpenPositionsSection({
       aria-labelledby="open-positions-heading"
       className="scroll-mt-24 bg-white py-16 lg:py-[6.25rem]"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#38A9EA]">

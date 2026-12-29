@@ -54,7 +54,7 @@ export default function ServiceKeyFeatures({ heading, intro, items }: Props) {
       aria-labelledby={`${uid}-heading`}
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
           <h2
             id={`${uid}-heading`}
@@ -105,7 +105,7 @@ export default function ServiceKeyFeatures({ heading, intro, items }: Props) {
           role="tabpanel"
           id={`${uid}-panel`}
           aria-labelledby={`${uid}-tab-${index}`}
-          className="mt-6 grid animate-fade-up overflow-hidden rounded-2xl bg-[#F4F6FB] motion-reduce:animate-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+          className="mt-6 grid animate-fade-up overflow-hidden rounded-2xl bg-[#F4F6FB] motion-reduce:animate-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
         >
           <div className="flex flex-col justify-center p-8 lg:p-12">
             {current.tabLabel && (

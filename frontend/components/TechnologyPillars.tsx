@@ -31,7 +31,7 @@ export default function TechnologyPillars({
       aria-labelledby="pillars-heading"
       className="bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1338px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
         {/* Section header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div>

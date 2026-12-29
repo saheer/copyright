@@ -22,7 +22,7 @@ export default function AboutPeopleSection({
       aria-labelledby="people-heading"
       className="scroll-mt-24 bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1338px] items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-14 lg:px-12">
+      <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-14 lg:px-12">
         <div>
           <h2
             id="people-heading"
