@@ -54,8 +54,11 @@ export default function FaqPageAccordion({ items }: { items: Faq[] }) {
   };
 
   return (
-    <section aria-label="Frequently asked questions" className="bg-white py-14 lg:py-24">
-      <div className="mx-auto max-w-[820px] px-6">
+    <section
+      aria-label="Frequently asked questions"
+      className="bg-white py-14 lg:py-24"
+    >
+      <div className="mx-auto max-w-[1080px] px-6">
         <div className="border-t border-[#E3E9F3]">
           {items.map((f, i) => {
             const isOpen = open.has(f._key);

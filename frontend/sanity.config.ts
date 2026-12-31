@@ -54,7 +54,7 @@ export default defineConfig({
               .title('Services Page')
               .id('servicesPage')
               .child(S.document().schemaType('servicesPage').documentId('servicesPage')),
-            S.documentTypeListItem('service').title('Services (the 4 solutions)'),
+            S.documentTypeListItem('service').title('Services (the 5 solutions)'),
 
             S.listItem()
               .title('Digital Footprint Page')
